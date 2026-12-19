@@ -1,0 +1,7 @@
+# Versiones fijadas para una instalación reproducible (verificadas con Python 3.12.14).
+openai==3.74.1
+anthropic==2.23.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+# clients/base.py usa httpx2 directamente (hook de reintentos); es el transporte de ambos SDK.
+httpx2==2.18.1

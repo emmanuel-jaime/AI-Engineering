@@ -1,0 +1,760 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 70 items
+
+audit/RUN-001/test_audit_offline.py::test_shared_client_concurrent_generate_and_close[OpenAIClient] PASSED [  1%]
+audit/RUN-001/test_audit_offline.py::test_shared_client_concurrent_generate_and_close[AnthropicClient] PASSED [  2%]
+audit/RUN-001/test_audit_offline.py::test_cancel_pending_generate[OpenAIClient] PASSED [  4%]
+audit/RUN-001/test_audit_offline.py::test_cancel_pending_generate[AnthropicClient] PASSED [  5%]
+audit/RUN-001/test_audit_offline.py::test_retry_then_success[429-OpenAIClient] PASSED [  7%]
+audit/RUN-001/test_audit_offline.py::test_retry_then_success[429-AnthropicClient] PASSED [  8%]
+audit/RUN-001/test_audit_offline.py::test_retry_then_success[503-OpenAIClient] PASSED [ 10%]
+audit/RUN-001/test_audit_offline.py::test_retry_then_success[503-AnthropicClient] PASSED [ 11%]
+audit/RUN-001/test_audit_offline.py::test_retry_then_success[408-OpenAIClient] PASSED [ 12%]
+audit/RUN-001/test_audit_offline.py::test_retry_then_success[408-AnthropicClient] PASSED [ 14%]
+audit/RUN-001/test_audit_offline.py::test_retry_then_success[409-OpenAIClient] PASSED [ 15%]
+audit/RUN-001/test_audit_offline.py::test_retry_then_success[409-AnthropicClient] PASSED [ 17%]
+audit/RUN-001/test_audit_offline.py::test_retry_then_success[network-OpenAIClient] PASSED [ 18%]
+audit/RUN-001/test_audit_offline.py::test_retry_then_success[network-AnthropicClient] PASSED [ 20%]
+audit/RUN-001/test_audit_offline.py::test_retry_then_success[timeout-OpenAIClient] PASSED [ 21%]
+audit/RUN-001/test_audit_offline.py::test_retry_then_success[timeout-AnthropicClient] PASSED [ 22%]
+audit/RUN-001/test_audit_offline.py::test_exponential_backoff_jitter_attempt_limit[OpenAIClient] PASSED [ 24%]
+audit/RUN-001/test_audit_offline.py::test_exponential_backoff_jitter_attempt_limit[AnthropicClient] PASSED [ 25%]
+audit/RUN-001/test_audit_offline.py::test_retry_after[headers0-2.0-OpenAIClient] PASSED [ 27%]
+audit/RUN-001/test_audit_offline.py::test_retry_after[headers0-2.0-AnthropicClient] PASSED [ 28%]
+audit/RUN-001/test_audit_offline.py::test_retry_after[headers1-0.15-OpenAIClient] PASSED [ 30%]
+audit/RUN-001/test_audit_offline.py::test_retry_after[headers1-0.15-AnthropicClient] PASSED [ 31%]
+audit/RUN-001/test_audit_offline.py::test_cancel_backoff[OpenAIClient] PASSED [ 32%]
+audit/RUN-001/test_audit_offline.py::test_cancel_backoff[AnthropicClient] PASSED [ 34%]
+audit/RUN-001/test_audit_offline.py::test_timeout_before_headers_normalized_and_forwarded[OpenAIClient] PASSED [ 35%]
+audit/RUN-001/test_audit_offline.py::test_timeout_before_headers_normalized_and_forwarded[AnthropicClient] PASSED [ 37%]
+audit/RUN-001/test_audit_offline.py::test_midstream_failure_is_normalized_and_closed[timeout-timeout-OpenAIClient] PASSED [ 38%]
+audit/RUN-001/test_audit_offline.py::test_midstream_failure_is_normalized_and_closed[timeout-timeout-AnthropicClient] PASSED [ 40%]
+audit/RUN-001/test_audit_offline.py::test_midstream_failure_is_normalized_and_closed[network-network-OpenAIClient] PASSED [ 41%]
+audit/RUN-001/test_audit_offline.py::test_midstream_failure_is_normalized_and_closed[network-network-AnthropicClient] PASSED [ 42%]
+audit/RUN-001/test_audit_offline.py::test_midstream_failure_is_normalized_and_closed[error_event-server-OpenAIClient] FAILED [ 44%]
+audit/RUN-001/test_audit_offline.py::test_midstream_failure_is_normalized_and_closed[error_event-server-AnthropicClient] FAILED [ 45%]
+audit/RUN-001/test_audit_offline.py::test_stream_early_aclose_releases_response[OpenAIClient] FAILED [ 47%]
+audit/RUN-001/test_audit_offline.py::test_stream_early_aclose_releases_response[AnthropicClient] PASSED [ 48%]
+audit/RUN-001/test_audit_offline.py::test_cancel_stream_while_waiting_for_next_event[OpenAIClient] PASSED [ 50%]
+audit/RUN-001/test_audit_offline.py::test_cancel_stream_while_waiting_for_next_event[AnthropicClient] PASSED [ 51%]
+audit/RUN-001/test_audit_offline.py::test_truncated_stream_is_reported_as_error[OpenAIClient] FAILED [ 52%]
+audit/RUN-001/test_audit_offline.py::test_truncated_stream_is_reported_as_error[AnthropicClient] FAILED [ 54%]
+audit/RUN-001/test_audit_offline.py::test_refusal_generate[OpenAIClient] FAILED [ 55%]
+audit/RUN-001/test_audit_offline.py::test_refusal_generate[AnthropicClient] PASSED [ 57%]
+audit/RUN-001/test_audit_offline.py::test_openai_refusal_stream FAILED   [ 58%]
+audit/RUN-001/test_audit_offline.py::test_empty_openai_choices_controlled FAILED [ 60%]
+audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_MAX_RETRIES--1-OpenAIClient] FAILED [ 61%]
+audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_MAX_RETRIES--1-AnthropicClient] FAILED [ 62%]
+audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-0-OpenAIClient] FAILED [ 64%]
+audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-0-AnthropicClient] FAILED [ 65%]
+audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT--1-OpenAIClient] FAILED [ 67%]
+audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT--1-AnthropicClient] FAILED [ 68%]
+audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-nan-OpenAIClient] FAILED [ 70%]
+audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-nan-AnthropicClient] FAILED [ 71%]
+audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-inf-OpenAIClient] FAILED [ 72%]
+audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-inf-AnthropicClient] FAILED [ 74%]
+audit/RUN-001/test_audit_offline.py::test_status_classification[402-quota-OpenAIClient] PASSED [ 75%]
+audit/RUN-001/test_audit_offline.py::test_status_classification[402-quota-AnthropicClient] PASSED [ 77%]
+audit/RUN-001/test_audit_offline.py::test_status_classification[408-timeout-OpenAIClient] FAILED [ 78%]
+audit/RUN-001/test_audit_offline.py::test_status_classification[408-timeout-AnthropicClient] FAILED [ 80%]
+audit/RUN-001/test_audit_offline.py::test_permanent_quota_does_not_retry FAILED [ 81%]
+audit/RUN-001/test_audit_offline.py::test_retry_message_matches_actual_attempts[OpenAIClient] FAILED [ 82%]
+audit/RUN-001/test_audit_offline.py::test_retry_message_matches_actual_attempts[AnthropicClient] FAILED [ 84%]
+audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[credit_balance_exhausted] FAILED [ 85%]
+audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[organization_spend_limit_exceeded] FAILED [ 87%]
+audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[project_spend_limit_exceeded] FAILED [ 88%]
+audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[api_key_spend_limit_exceeded] FAILED [ 90%]
+audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[organization_usage_limit_exceeded] FAILED [ 91%]
+audit/RUN-001/test_audit_offline.py::test_per_call_override_and_default_model_request[OpenAIClient] PASSED [ 92%]
+audit/RUN-001/test_audit_offline.py::test_per_call_override_and_default_model_request[AnthropicClient] PASSED [ 94%]
+audit/RUN-001/test_audit_offline.py::test_anthropic_long_retry_after_is_bounded FAILED [ 95%]
+audit/RUN-001/test_audit_offline.py::test_error_response_does_not_expose_echoed_secret[OpenAIClient] FAILED [ 97%]
+audit/RUN-001/test_audit_offline.py::test_error_response_does_not_expose_echoed_secret[AnthropicClient] FAILED [ 98%]
+audit/RUN-001/test_audit_offline.py::test_cli_reports_failure_if_stream_fails FAILED [100%]
+
+================================== FAILURES ===================================
+_ test_midstream_failure_is_normalized_and_closed[error_event-server-OpenAIClient] _
+audit\RUN-001\test_audit_offline.py:298: in test_midstream_failure_is_normalized_and_closed
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:296: in run
+    assert f"[ERROR {cls.provider}/{kind}" in chunks[-1], chunks
+E   AssertionError: ['hola', '
+E     [ERROR openai/unknown] Error inesperado del SDK: overloaded']
+E   assert '[ERROR openai/server' in '\n[ERROR openai/unknown] Error inesperado del SDK: overloaded'
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/unknown] Error inesperado del SDK: overloaded: APIError('overloaded')
+_ test_midstream_failure_is_normalized_and_closed[error_event-server-AnthropicClient] _
+audit\RUN-001\test_audit_offline.py:298: in test_midstream_failure_is_normalized_and_closed
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:296: in run
+    assert f"[ERROR {cls.provider}/{kind}" in chunks[-1], chunks
+E   AssertionError: ['hola', '
+E     [ERROR anthropic/unknown HTTP 200] Error inesperado del SDK: overloaded (path: /v1/messages, type: overloaded_error)']
+E   assert '[ERROR anthropic/server' in '\n[ERROR anthropic/unknown HTTP 200] Error inesperado del SDK: overloaded (path: /v1/messages, type: overloaded_error)'
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR anthropic/unknown HTTP 200] Error inesperado del SDK: overloaded (path: /v1/messages, type: overloaded_error): APIStatusError('overloaded (path: /v1/messages, type: overloaded_error)')
+__________ test_stream_early_aclose_releases_response[OpenAIClient] ___________
+audit\RUN-001\test_audit_offline.py:310: in test_stream_early_aclose_releases_response
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:308: in run
+    assert body.closed, "respuesta sigue abierta tras aclose() del generador público"
+E   AssertionError: respuesta sigue abierta tras aclose() del generador público
+E   assert False
+E    +  where False = <test_audit_offline.ProbeStream object at 0x0000028C453F47D0>.closed
+__________ test_truncated_stream_is_reported_as_error[OpenAIClient] ___________
+audit\RUN-001\test_audit_offline.py:339: in test_truncated_stream_is_reported_as_error
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:337: in run
+    assert len(chunks) > 1 and "[ERROR" in chunks[-1], chunks
+E   AssertionError: ['hola']
+E   assert (1 > 1)
+E    +  where 1 = len(['hola'])
+_________ test_truncated_stream_is_reported_as_error[AnthropicClient] _________
+audit\RUN-001\test_audit_offline.py:339: in test_truncated_stream_is_reported_as_error
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:337: in run
+    assert len(chunks) > 1 and "[ERROR" in chunks[-1], chunks
+E   AssertionError: ['hola']
+E   assert (1 > 1)
+E    +  where 1 = len(['hola'])
+_____________________ test_refusal_generate[OpenAIClient] _____________________
+audit\RUN-001\test_audit_offline.py:349: in test_refusal_generate
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:347: in run
+    assert not result.ok and result.error.type == ErrorType.REFUSAL, result
+E   AssertionError: LLMResponse(provider='openai', model='test-model', content='', finish_reason='stop', usage=TokenUsage(input_tokens=2, output_tokens=1), error=None)
+E   assert (not True)
+E    +  where True = LLMResponse(provider='openai', model='test-model', content='', finish_reason='stop', usage=TokenUsage(input_tokens=2, output_tokens=1), error=None).ok
+_________________________ test_openai_refusal_stream __________________________
+audit\RUN-001\test_audit_offline.py:360: in test_openai_refusal_stream
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:358: in run
+    assert chunks and "refusal" in chunks[-1], chunks
+E   AssertionError: []
+E   assert ([])
+____________________ test_empty_openai_choices_controlled _____________________
+audit\RUN-001\test_audit_offline.py:369: in test_empty_openai_choices_controlled
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:366: in run
+    result = await client.generate(MESSAGES)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+clients\openai_client.py:51: in generate
+    choice = completion.choices[0]
+             ^^^^^^^^^^^^^^^^^^^^^
+E   IndexError: list index out of range
+_ test_manager_rejects_invalid_robustness_config[LLM_MAX_RETRIES--1-OpenAIClient] _
+audit\RUN-001\test_audit_offline.py:382: in run
+    client = AsyncLLMManager().get_client()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+manager.py:62: in get_client
+    return client_cls(config, api_key, max_retries=max_retries, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+clients\openai_client.py:30: in __init__
+    self._client = AsyncOpenAI(
+.venv\Lib\site-packages\openai\_client.py:876: in __init__
+    return async__init__(
+.venv\Lib\site-packages\openai\lib\_client_auth.py:752: in async__init__
+    super(_owner, self).__init__(
+.venv\Lib\site-packages\openai\_base_client.py:2058: in __init__
+    super().__init__(
+.venv\Lib\site-packages\openai\_base_client.py:605: in __init__
+    self._validate_max_retries(max_retries)
+.venv\Lib\site-packages\openai\_base_client.py:1137: in _validate_max_retries
+    raise ValueError("max_retries must be a non-negative integer")
+E   ValueError: max_retries must be a non-negative integer
+
+During handling of the above exception, another exception occurred:
+audit\RUN-001\test_audit_offline.py:391: in test_manager_rejects_invalid_robustness_config
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:386: in run
+    pytest.fail(f"Excepción sin normalizar: {type(exc).__name__}: {exc}")
+E   Failed: Excepción sin normalizar: ValueError: max_retries must be a non-negative integer
+_ test_manager_rejects_invalid_robustness_config[LLM_MAX_RETRIES--1-AnthropicClient] _
+audit\RUN-001\test_audit_offline.py:391: in test_manager_rejects_invalid_robustness_config
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:389: in run
+    pytest.fail(f"Configuración aceptada: {variable}={value}")
+E   Failed: Configuración aceptada: LLM_MAX_RETRIES=-1
+_ test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-0-OpenAIClient] __
+audit\RUN-001\test_audit_offline.py:391: in test_manager_rejects_invalid_robustness_config
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:389: in run
+    pytest.fail(f"Configuración aceptada: {variable}={value}")
+E   Failed: Configuración aceptada: LLM_TIMEOUT=0
+_ test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-0-AnthropicClient] _
+audit\RUN-001\test_audit_offline.py:391: in test_manager_rejects_invalid_robustness_config
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:389: in run
+    pytest.fail(f"Configuración aceptada: {variable}={value}")
+E   Failed: Configuración aceptada: LLM_TIMEOUT=0
+_ test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT--1-OpenAIClient] _
+audit\RUN-001\test_audit_offline.py:391: in test_manager_rejects_invalid_robustness_config
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:389: in run
+    pytest.fail(f"Configuración aceptada: {variable}={value}")
+E   Failed: Configuración aceptada: LLM_TIMEOUT=-1
+_ test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT--1-AnthropicClient] _
+audit\RUN-001\test_audit_offline.py:391: in test_manager_rejects_invalid_robustness_config
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:389: in run
+    pytest.fail(f"Configuración aceptada: {variable}={value}")
+E   Failed: Configuración aceptada: LLM_TIMEOUT=-1
+_ test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-nan-OpenAIClient] _
+audit\RUN-001\test_audit_offline.py:391: in test_manager_rejects_invalid_robustness_config
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:389: in run
+    pytest.fail(f"Configuración aceptada: {variable}={value}")
+E   Failed: Configuración aceptada: LLM_TIMEOUT=nan
+_ test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-nan-AnthropicClient] _
+audit\RUN-001\test_audit_offline.py:391: in test_manager_rejects_invalid_robustness_config
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:389: in run
+    pytest.fail(f"Configuración aceptada: {variable}={value}")
+E   Failed: Configuración aceptada: LLM_TIMEOUT=nan
+_ test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-inf-OpenAIClient] _
+audit\RUN-001\test_audit_offline.py:391: in test_manager_rejects_invalid_robustness_config
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:389: in run
+    pytest.fail(f"Configuración aceptada: {variable}={value}")
+E   Failed: Configuración aceptada: LLM_TIMEOUT=inf
+_ test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-inf-AnthropicClient] _
+audit\RUN-001\test_audit_offline.py:391: in test_manager_rejects_invalid_robustness_config
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:389: in run
+    pytest.fail(f"Configuración aceptada: {variable}={value}")
+E   Failed: Configuración aceptada: LLM_TIMEOUT=inf
+____________ test_status_classification[408-timeout-OpenAIClient] _____________
+audit\RUN-001\test_audit_offline.py:403: in test_status_classification
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:400: in run
+    assert result.error.type == expected, result.error
+E   AssertionError: LLMError(type=<ErrorType.BAD_REQUEST: 'bad_request'>, message='La API rechaz\xf3 la solicitud (\xbfmodelo o par\xe1metros inv\xe1lidos?): Error code: 408 - error simulado', provider='openai', status_code=408, retryable=False)
+E   assert <ErrorType.BAD_REQUEST: 'bad_request'> == <ErrorType.TIMEOUT: 'timeout'>
+E     
+E     - timeout
+E     + bad_request
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/bad_request HTTP 408] La API rechazó la solicitud (¿modelo o parámetros inválidos?): Error code: 408 - error simulado: APIStatusError('Error code: 408 - error simulado')
+___________ test_status_classification[408-timeout-AnthropicClient] ___________
+audit\RUN-001\test_audit_offline.py:403: in test_status_classification
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:400: in run
+    assert result.error.type == expected, result.error
+E   AssertionError: LLMError(type=<ErrorType.BAD_REQUEST: 'bad_request'>, message='La API rechaz\xf3 la solicitud (\xbfmodelo o par\xe1metros inv\xe1lidos?): 408 error simulado (path: /v1/messages, type: error)', provider='anthropic', status_code=408, retryable=False)
+E   assert <ErrorType.BAD_REQUEST: 'bad_request'> == <ErrorType.TIMEOUT: 'timeout'>
+E     
+E     - timeout
+E     + bad_request
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR anthropic/bad_request HTTP 408] La API rechazó la solicitud (¿modelo o parámetros inválidos?): 408 error simulado (path: /v1/messages, type: error): RequestTimeoutError('408 error simulado (path: /v1/messages, type: error)')
+_____________________ test_permanent_quota_does_not_retry _____________________
+audit\RUN-001\test_audit_offline.py:424: in test_permanent_quota_does_not_retry
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:422: in run
+    assert calls == 1, f"Cuota permanente produjo {calls} intentos"
+E   AssertionError: Cuota permanente produjo 3 intentos
+E   assert 3 == 1
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/quota HTTP 429] Cuota agotada: revisá el saldo o el plan de facturación de la cuenta.: RateLimitError('Error code: 429 - error simulado')
+__________ test_retry_message_matches_actual_attempts[OpenAIClient] ___________
+audit\RUN-001\test_audit_offline.py:442: in test_retry_message_matches_actual_attempts
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:440: in run
+    assert "tras 2 reintentos" not in result.error.message, result.error.message
+E   AssertionError: Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+E   assert 'tras 2 reintentos' not in 'Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.'
+E     
+E     'tras 2 reintentos' is contained here:
+E       Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+E     ?                           +++++++++++++++++
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/rate_limit HTTP 429] Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.: RateLimitError('Error code: 429 - error simulado')
+_________ test_retry_message_matches_actual_attempts[AnthropicClient] _________
+audit\RUN-001\test_audit_offline.py:442: in test_retry_message_matches_actual_attempts
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:440: in run
+    assert "tras 2 reintentos" not in result.error.message, result.error.message
+E   AssertionError: Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+E   assert 'tras 2 reintentos' not in 'Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.'
+E     
+E     'tras 2 reintentos' is contained here:
+E       Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+E     ?                           +++++++++++++++++
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR anthropic/rate_limit HTTP 429] Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.: RateLimitError('429 error simulado (path: /v1/messages, type: error)')
+_______ test_openai_documented_billing_codes[credit_balance_exhausted] ________
+audit\RUN-001\test_audit_offline.py:454: in test_openai_documented_billing_codes
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:452: in run
+    assert result.error.type == ErrorType.QUOTA and not result.error.retryable, result.error
+E   AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='L\xedmite de tasa alcanzado. Esper\xe1 unos segundos y volv\xe9 a intentar.', provider='openai', status_code=429, retryable=True)
+E   assert (<ErrorType.RATE_LIMIT: 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+E     
+E     - quota
+E     + rate_limit)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/rate_limit HTTP 429] Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.: RateLimitError('Error code: 429 - error simulado')
+___ test_openai_documented_billing_codes[organization_spend_limit_exceeded] ___
+audit\RUN-001\test_audit_offline.py:454: in test_openai_documented_billing_codes
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:452: in run
+    assert result.error.type == ErrorType.QUOTA and not result.error.retryable, result.error
+E   AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='L\xedmite de tasa alcanzado. Esper\xe1 unos segundos y volv\xe9 a intentar.', provider='openai', status_code=429, retryable=True)
+E   assert (<ErrorType.RATE_LIMIT: 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+E     
+E     - quota
+E     + rate_limit)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/rate_limit HTTP 429] Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.: RateLimitError('Error code: 429 - error simulado')
+_____ test_openai_documented_billing_codes[project_spend_limit_exceeded] ______
+audit\RUN-001\test_audit_offline.py:454: in test_openai_documented_billing_codes
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:452: in run
+    assert result.error.type == ErrorType.QUOTA and not result.error.retryable, result.error
+E   AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='L\xedmite de tasa alcanzado. Esper\xe1 unos segundos y volv\xe9 a intentar.', provider='openai', status_code=429, retryable=True)
+E   assert (<ErrorType.RATE_LIMIT: 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+E     
+E     - quota
+E     + rate_limit)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/rate_limit HTTP 429] Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.: RateLimitError('Error code: 429 - error simulado')
+_____ test_openai_documented_billing_codes[api_key_spend_limit_exceeded] ______
+audit\RUN-001\test_audit_offline.py:454: in test_openai_documented_billing_codes
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:452: in run
+    assert result.error.type == ErrorType.QUOTA and not result.error.retryable, result.error
+E   AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='L\xedmite de tasa alcanzado. Esper\xe1 unos segundos y volv\xe9 a intentar.', provider='openai', status_code=429, retryable=True)
+E   assert (<ErrorType.RATE_LIMIT: 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+E     
+E     - quota
+E     + rate_limit)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/rate_limit HTTP 429] Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.: RateLimitError('Error code: 429 - error simulado')
+___ test_openai_documented_billing_codes[organization_usage_limit_exceeded] ___
+audit\RUN-001\test_audit_offline.py:454: in test_openai_documented_billing_codes
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:452: in run
+    assert result.error.type == ErrorType.QUOTA and not result.error.retryable, result.error
+E   AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='L\xedmite de tasa alcanzado. Esper\xe1 unos segundos y volv\xe9 a intentar.', provider='openai', status_code=429, retryable=True)
+E   assert (<ErrorType.RATE_LIMIT: 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+E     
+E     - quota
+E     + rate_limit)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/rate_limit HTTP 429] Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.: RateLimitError('Error code: 429 - error simulado')
+_________________ test_anthropic_long_retry_after_is_bounded __________________
+audit\RUN-001\test_audit_offline.py:497: in test_anthropic_long_retry_after_is_bounded
+    asyncio.run(run())
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-001\test_audit_offline.py:495: in run
+    assert calls == 1 or max(sleeps, default=0) <= 120, (calls, sleeps)
+E   AssertionError: (2, [3600.0])
+E   assert (2 == 1 or 3600.0 <= 120)
+E    +  where 3600.0 = max([3600.0], default=0)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR anthropic/rate_limit HTTP 429] Límite de tasa alcanzado (tras 1 reintento). Esperá unos segundos y volvé a intentar.: RateLimitError('429 error simulado (path: /v1/messages, type: error)')
+_______ test_error_response_does_not_expose_echoed_secret[OpenAIClient] _______
+audit\RUN-001\test_audit_offline.py:510: in test_error_response_does_not_expose_echoed_secret
+    assert marker not in result.error.as_text() and marker not in caplog.text
+E   AssertionError: assert ('AUDIT_FAKE_SECRET_MARKER' not in '[ERROR openai/bad_request HTTP 400] La API rechazó la solicitud (¿modelo o parámetros inválidos?): Error code: 400 - AUDIT_FAKE_SECRET_MARKER'
+E     
+E     'AUDIT_FAKE_SECRET_MARKER' is contained here:
+E       [ERROR openai/bad_request HTTP 400] La API rechazó la solicitud (¿modelo o parámetros inválidos?): Error code: 400 - AUDIT_FAKE_SECRET_MARKER
+E     ?                                                                                                                      ++++++++++++++++++++++++)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/bad_request HTTP 400] La API rechazó la solicitud (¿modelo o parámetros inválidos?): Error code: 400 - AUDIT_FAKE_SECRET_MARKER: BadRequestError('Error code: 400 - AUDIT_FAKE_SECRET_MARKER')
+_____ test_error_response_does_not_expose_echoed_secret[AnthropicClient] ______
+audit\RUN-001\test_audit_offline.py:510: in test_error_response_does_not_expose_echoed_secret
+    assert marker not in result.error.as_text() and marker not in caplog.text
+E   AssertionError: assert ('AUDIT_FAKE_SECRET_MARKER' not in '[ERROR anthropic/bad_request HTTP 400] La API rechazó la solicitud (¿modelo o parámetros inválidos?): 400 AUDIT_FAKE_SECRET_MARKER (path: /v1/messages, type: error)'
+E     
+E     'AUDIT_FAKE_SECRET_MARKER' is contained here:
+E       [ERROR anthropic/bad_request HTTP 400] La API rechazó la solicitud (¿modelo o parámetros inválidos?): 400 AUDIT_FAKE_SECRET_MARKER (path: /v1/messages, type: error)
+E     ?                                                                                                           ++++++++++++++++++++++++)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR anthropic/bad_request HTTP 400] La API rechazó la solicitud (¿modelo o parámetros inválidos?): 400 AUDIT_FAKE_SECRET_MARKER (path: /v1/messages, type: error): BadRequestError('400 AUDIT_FAKE_SECRET_MARKER (path: /v1/messages, type: error)')
+__________________ test_cli_reports_failure_if_stream_fails ___________________
+audit\RUN-001\test_audit_offline.py:525: in test_cli_reports_failure_if_stream_fails
+    assert asyncio.run(run()) != 0
+E   assert 0 != 0
+E    +  where 0 = <function run at 0x0000028C43504540>(<coroutine object test_cli_reports_failure_if_stream_fails.<locals>.run at 0x0000028C499FE110>)
+E    +    where <function run at 0x0000028C43504540> = asyncio.run
+E    +    and   <coroutine object test_cli_reports_failure_if_stream_fails.<locals>.run at 0x0000028C499FE110> = <function test_cli_reports_failure_if_stream_fails.<locals>.run at 0x0000028C499567A0>()
+---------------------------- Captured stdout call -----------------------------
+Proveedor: openai | Modelo: test-model
+Pregunta: ¿Qué es la entropía?
+
+=== Modo normal (generate) ===
+hola
+
+[0.0s | tokens entrada=2 salida=1 | fin=stop]
+
+=== Modo streaming (stream) ===
+[ERROR openai/server HTTP 503] Error del servidor del proveedor. Probá de nuevo más tarde.
+[0.0s]
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/server HTTP 503] Error del servidor del proveedor. Probá de nuevo más tarde.: InternalServerError('Error code: 503 - error simulado')
+=========================== short test summary info ===========================
+FAILED audit/RUN-001/test_audit_offline.py::test_midstream_failure_is_normalized_and_closed[error_event-server-OpenAIClient] - AssertionError: ['hola', '
+  [ERROR openai/unknown] Error inesperado del SDK: overloaded']
+assert '[ERROR openai/server' in '\n[ERROR openai/unknown] Error inesperado del SDK: overloaded'
+FAILED audit/RUN-001/test_audit_offline.py::test_midstream_failure_is_normalized_and_closed[error_event-server-AnthropicClient] - AssertionError: ['hola', '
+  [ERROR anthropic/unknown HTTP 200] Error inesperado del SDK: overloaded (path: /v1/messages, type: overloaded_error)']
+assert '[ERROR anthropic/server' in '\n[ERROR anthropic/unknown HTTP 200] Error inesperado del SDK: overloaded (path: /v1/messages, type: overloaded_error)'
+FAILED audit/RUN-001/test_audit_offline.py::test_stream_early_aclose_releases_response[OpenAIClient] - AssertionError: respuesta sigue abierta tras aclose() del generador público
+assert False
+ +  where False = <test_audit_offline.ProbeStream object at 0x0000028C453F47D0>.closed
+FAILED audit/RUN-001/test_audit_offline.py::test_truncated_stream_is_reported_as_error[OpenAIClient] - AssertionError: ['hola']
+assert (1 > 1)
+ +  where 1 = len(['hola'])
+FAILED audit/RUN-001/test_audit_offline.py::test_truncated_stream_is_reported_as_error[AnthropicClient] - AssertionError: ['hola']
+assert (1 > 1)
+ +  where 1 = len(['hola'])
+FAILED audit/RUN-001/test_audit_offline.py::test_refusal_generate[OpenAIClient] - AssertionError: LLMResponse(provider='openai', model='test-model', content='', finish_reason='stop', usage=TokenUsage(input_tokens=2, output_tokens=1), error=None)
+assert (not True)
+ +  where True = LLMResponse(provider='openai', model='test-model', content='', finish_reason='stop', usage=TokenUsage(input_tokens=2, output_tokens=1), error=None).ok
+FAILED audit/RUN-001/test_audit_offline.py::test_openai_refusal_stream - AssertionError: []
+assert ([])
+FAILED audit/RUN-001/test_audit_offline.py::test_empty_openai_choices_controlled - IndexError: list index out of range
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_MAX_RETRIES--1-OpenAIClient] - Failed: Excepción sin normalizar: ValueError: max_retries must be a non-negative integer
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_MAX_RETRIES--1-AnthropicClient] - Failed: Configuración aceptada: LLM_MAX_RETRIES=-1
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-0-OpenAIClient] - Failed: Configuración aceptada: LLM_TIMEOUT=0
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-0-AnthropicClient] - Failed: Configuración aceptada: LLM_TIMEOUT=0
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT--1-OpenAIClient] - Failed: Configuración aceptada: LLM_TIMEOUT=-1
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT--1-AnthropicClient] - Failed: Configuración aceptada: LLM_TIMEOUT=-1
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-nan-OpenAIClient] - Failed: Configuración aceptada: LLM_TIMEOUT=nan
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-nan-AnthropicClient] - Failed: Configuración aceptada: LLM_TIMEOUT=nan
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-inf-OpenAIClient] - Failed: Configuración aceptada: LLM_TIMEOUT=inf
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-inf-AnthropicClient] - Failed: Configuración aceptada: LLM_TIMEOUT=inf
+FAILED audit/RUN-001/test_audit_offline.py::test_status_classification[408-timeout-OpenAIClient] - AssertionError: LLMError(type=<ErrorType.BAD_REQUEST: 'bad_request'>, message='La API rechaz\xf3 la solicitud (\xbfmodelo o par\xe1metros inv\xe1lidos?): Error code: 408 - error simulado', provider='openai', status_code=408, retryable=False)
+assert <ErrorType.BAD_REQUEST: 'bad_request'> == <ErrorType.TIMEOUT: 'timeout'>
+  
+  - timeout
+  + bad_request
+FAILED audit/RUN-001/test_audit_offline.py::test_status_classification[408-timeout-AnthropicClient] - AssertionError: LLMError(type=<ErrorType.BAD_REQUEST: 'bad_request'>, message='La API rechaz\xf3 la solicitud (\xbfmodelo o par\xe1metros inv\xe1lidos?): 408 error simulado (path: /v1/messages, type: error)', provider='anthropic', status_code=408, retryable=False)
+assert <ErrorType.BAD_REQUEST: 'bad_request'> == <ErrorType.TIMEOUT: 'timeout'>
+  
+  - timeout
+  + bad_request
+FAILED audit/RUN-001/test_audit_offline.py::test_permanent_quota_does_not_retry - AssertionError: Cuota permanente produjo 3 intentos
+assert 3 == 1
+FAILED audit/RUN-001/test_audit_offline.py::test_retry_message_matches_actual_attempts[OpenAIClient] - AssertionError: Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+assert 'tras 2 reintentos' not in 'Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.'
+  
+  'tras 2 reintentos' is contained here:
+    Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+  ?                           +++++++++++++++++
+FAILED audit/RUN-001/test_audit_offline.py::test_retry_message_matches_actual_attempts[AnthropicClient] - AssertionError: Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+assert 'tras 2 reintentos' not in 'Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.'
+  
+  'tras 2 reintentos' is contained here:
+    Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+  ?                           +++++++++++++++++
+FAILED audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[credit_balance_exhausted] - AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='L\xedmite de tasa alcanzado. Esper\xe1 unos segundos y volv\xe9 a intentar.', provider='openai', status_code=429, retryable=True)
+assert (<ErrorType.RATE_LIMIT: 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+  
+  - quota
+  + rate_limit)
+FAILED audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[organization_spend_limit_exceeded] - AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='L\xedmite de tasa alcanzado. Esper\xe1 unos segundos y volv\xe9 a intentar.', provider='openai', status_code=429, retryable=True)
+assert (<ErrorType.RATE_LIMIT: 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+  
+  - quota
+  + rate_limit)
+FAILED audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[project_spend_limit_exceeded] - AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='L\xedmite de tasa alcanzado. Esper\xe1 unos segundos y volv\xe9 a intentar.', provider='openai', status_code=429, retryable=True)
+assert (<ErrorType.RATE_LIMIT: 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+  
+  - quota
+  + rate_limit)
+FAILED audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[api_key_spend_limit_exceeded] - AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='L\xedmite de tasa alcanzado. Esper\xe1 unos segundos y volv\xe9 a intentar.', provider='openai', status_code=429, retryable=True)
+assert (<ErrorType.RATE_LIMIT: 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+  
+  - quota
+  + rate_limit)
+FAILED audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[organization_usage_limit_exceeded] - AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='L\xedmite de tasa alcanzado. Esper\xe1 unos segundos y volv\xe9 a intentar.', provider='openai', status_code=429, retryable=True)
+assert (<ErrorType.RATE_LIMIT: 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+  
+  - quota
+  + rate_limit)
+FAILED audit/RUN-001/test_audit_offline.py::test_anthropic_long_retry_after_is_bounded - AssertionError: (2, [3600.0])
+assert (2 == 1 or 3600.0 <= 120)
+ +  where 3600.0 = max([3600.0], default=0)
+FAILED audit/RUN-001/test_audit_offline.py::test_error_response_does_not_expose_echoed_secret[OpenAIClient] - AssertionError: assert ('AUDIT_FAKE_SECRET_MARKER' not in '[ERROR openai/bad_request HTTP 400] La API rechazó la solicitud (¿modelo o parámetros inválidos?): Error code: 400 - AUDIT_FAKE_SECRET_MARKER'
+  
+  'AUDIT_FAKE_SECRET_MARKER' is contained here:
+    [ERROR openai/bad_request HTTP 400] La API rechazó la solicitud (¿modelo o parámetros inválidos?): Error code: 400 - AUDIT_FAKE_SECRET_MARKER
+  ?                                                                                                                      ++++++++++++++++++++++++)
+FAILED audit/RUN-001/test_audit_offline.py::test_error_response_does_not_expose_echoed_secret[AnthropicClient] - AssertionError: assert ('AUDIT_FAKE_SECRET_MARKER' not in '[ERROR anthropic/bad_request HTTP 400] La API rechazó la solicitud (¿modelo o parámetros inválidos?): 400 AUDIT_FAKE_SECRET_MARKER (path: /v1/messages, type: error)'
+  
+  'AUDIT_FAKE_SECRET_MARKER' is contained here:
+    [ERROR anthropic/bad_request HTTP 400] La API rechazó la solicitud (¿modelo o parámetros inválidos?): 400 AUDIT_FAKE_SECRET_MARKER (path: /v1/messages, type: error)
+  ?                                                                                                           ++++++++++++++++++++++++)
+FAILED audit/RUN-001/test_audit_offline.py::test_cli_reports_failure_if_stream_fails - assert 0 != 0
+ +  where 0 = <function run at 0x0000028C43504540>(<coroutine object test_cli_reports_failure_if_stream_fails.<locals>.run at 0x0000028C499FE110>)
+ +    where <function run at 0x0000028C43504540> = asyncio.run
+ +    and   <coroutine object test_cli_reports_failure_if_stream_fails.<locals>.run at 0x0000028C499FE110> = <function test_cli_reports_failure_if_stream_fails.<locals>.run at 0x0000028C499567A0>()
+======================== 32 failed, 38 passed in 8.30s ========================
+

@@ -1,0 +1,92 @@
+﻿[
+    {
+        "archivo":  ".env.example",
+        "sha256_inicial":  "EB9BAC9F6E54BBA6A4145DB55D0EAAE0C9A5A41D42FB226F607325B42584CAFA",
+        "sha256_final":  "EB9BAC9F6E54BBA6A4145DB55D0EAAE0C9A5A41D42FB226F607325B42584CAFA",
+        "coinciden":  true
+    },
+    {
+        "archivo":  ".gitignore",
+        "sha256_inicial":  "0D3033B4DC44EDEB88993E94F74A6CFF8F8D291CB8ECB6FB23AFD0E93E82E3A6",
+        "sha256_final":  "0D3033B4DC44EDEB88993E94F74A6CFF8F8D291CB8ECB6FB23AFD0E93E82E3A6",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "clients/__init__.py",
+        "sha256_inicial":  "C77738A86673ACD841A6921A933FD7E46B1F082258A6850B127EECA662B8B9C8",
+        "sha256_final":  "C77738A86673ACD841A6921A933FD7E46B1F082258A6850B127EECA662B8B9C8",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "clients/anthropic_client.py",
+        "sha256_inicial":  "F175E4267266C89B48DDC8A9B299B4C95928B978A85ABED0134C4DEBC6F65F4B",
+        "sha256_final":  "F175E4267266C89B48DDC8A9B299B4C95928B978A85ABED0134C4DEBC6F65F4B",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "clients/base.py",
+        "sha256_inicial":  "DF98F2138712F05D3F4C86DCDA162A2A7DDD72513CA245F12C7448976BC0ACD2",
+        "sha256_final":  "DF98F2138712F05D3F4C86DCDA162A2A7DDD72513CA245F12C7448976BC0ACD2",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "clients/openai_client.py",
+        "sha256_inicial":  "658BA82505AAF32B0A997D0E8DAC1E89163A41DF252C27DD65DCC0E3EF327381",
+        "sha256_final":  "658BA82505AAF32B0A997D0E8DAC1E89163A41DF252C27DD65DCC0E3EF327381",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "main.py",
+        "sha256_inicial":  "06F0643DB5CF4F359B98967DC4EE68F7A23CA0299275387BC729746C018343B8",
+        "sha256_final":  "06F0643DB5CF4F359B98967DC4EE68F7A23CA0299275387BC729746C018343B8",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "manager.py",
+        "sha256_inicial":  "028C05938DC5A73BE60BB35910E582A96A0970E82A157CEAEDDD609C05430068",
+        "sha256_final":  "028C05938DC5A73BE60BB35910E582A96A0970E82A157CEAEDDD609C05430068",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "pyproject.toml",
+        "sha256_inicial":  "3A41038B1964A2ED66F6199C39610EDBA88002AAB59CA03E60151ACD32EE1931",
+        "sha256_final":  "3A41038B1964A2ED66F6199C39610EDBA88002AAB59CA03E60151ACD32EE1931",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "README.md",
+        "sha256_inicial":  "67FC78753DE09CFDC9782A85C756D4AF653F4A4A754A7F4130869263D32A83D0",
+        "sha256_final":  "67FC78753DE09CFDC9782A85C756D4AF653F4A4A754A7F4130869263D32A83D0",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "requirements.txt",
+        "sha256_inicial":  "9627F2775FFFF6A8AF4087B2B84E8B66AA1B162BBDC1064539FC23664D90B513",
+        "sha256_final":  "9627F2775FFFF6A8AF4087B2B84E8B66AA1B162BBDC1064539FC23664D90B513",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "requirements-dev.txt",
+        "sha256_inicial":  "34C947650888E02C71D55B5FE1D2B94EF33243E8098B64C308883841D2C1C27C",
+        "sha256_final":  "34C947650888E02C71D55B5FE1D2B94EF33243E8098B64C308883841D2C1C27C",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "schemas.py",
+        "sha256_inicial":  "9FE8795C084C35C2695F66F0515A2A3F4DB01F61417F16011F7659BC913666C9",
+        "sha256_final":  "9FE8795C084C35C2695F66F0515A2A3F4DB01F61417F16011F7659BC913666C9",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "tests/test_clients.py",
+        "sha256_inicial":  "8DDF7F6D074F056CACEF6C4358E8AC97002DDFD8293304609E44AC8D935E71FB",
+        "sha256_final":  "8DDF7F6D074F056CACEF6C4358E8AC97002DDFD8293304609E44AC8D935E71FB",
+        "coinciden":  true
+    },
+    {
+        "archivo":  "tests/test_schemas_and_manager.py",
+        "sha256_inicial":  "247811EF81BCEF4935A14A01A7CD2056AC2D3E129926623D6FE41B729D01B081",
+        "sha256_final":  "247811EF81BCEF4935A14A01A7CD2056AC2D3E129926623D6FE41B729D01B081",
+        "coinciden":  true
+    }
+]

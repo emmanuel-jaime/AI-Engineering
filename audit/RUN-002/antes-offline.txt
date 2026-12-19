@@ -1,0 +1,211 @@
+..............................FFF...FFF.FFFFFFFFFFFF..FFFFFFFFFF..FFFF   [100%]
+================================== FAILURES ===================================
+E   AssertionError: ['hola', '
+      [ERROR openai/unknown] Error inesperado del SDK: overloaded']
+    assert '[ERROR openai/server' in '\n[ERROR openai/unknown] Error inesperado del SDK: overloaded'
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/unknown] Error inesperado del SDK: overloaded: APIError('overloaded')
+<repo>\audit\RUN-001\test_audit_offline.py:296: AssertionError: ['hola', '
+E   AssertionError: ['hola', '
+      [ERROR anthropic/unknown HTTP 200] Error inesperado del SDK: overloaded (path: /v1/messages, type: overloaded_error)']
+    assert '[ERROR anthropic/server' in '\n[ERROR anthropic/unknown HTTP 200] Error inesperado del SDK: overloaded (path: /v1/messages, type: overloaded_error)'
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR anthropic/unknown HTTP 200] Error inesperado del SDK: overloaded (path: /v1/messages, type: overloaded_error): APIStatusError('overloaded (path: /v1/messages, type: overloaded_error)')
+<repo>\audit\RUN-001\test_audit_offline.py:296: AssertionError: ['hola', '
+E   AssertionError: respuesta sigue abierta tras aclose() del generador público
+    assert False
+     +  where False = <test_audit_offline.ProbeStream object at 0x00000233F8E5E150>.closed
+<repo>\audit\RUN-001\test_audit_offline.py:308: AssertionError: respuesta sigue abierta tras aclose() del generador público
+E   AssertionError: ['hola']
+    assert (1 > 1)
+     +  where 1 = len(['hola'])
+<repo>\audit\RUN-001\test_audit_offline.py:337: AssertionError: ['hola']
+E   AssertionError: ['hola']
+    assert (1 > 1)
+     +  where 1 = len(['hola'])
+<repo>\audit\RUN-001\test_audit_offline.py:337: AssertionError: ['hola']
+E   AssertionError: LLMResponse(provider='openai', model='test-model', content='', finish_reason='stop', usage=TokenUsage(input_tokens=2, output_tokens=1), error=None)
+    assert (not True)
+     +  where True = LLMResponse(provider='openai', model='test-model', content='', finish_reason='stop', usage=TokenUsage(input_tokens=2, output_tokens=1), error=None).ok
+<repo>\audit\RUN-001\test_audit_offline.py:347: AssertionError: LLMResponse(provider='openai', model='test-model', content='', finish_reason='stop', usage=TokenUsage(input_tokens=2, output_tokens=1), error=None)
+E   AssertionError: []
+    assert ([])
+<repo>\audit\RUN-001\test_audit_offline.py:358: AssertionError: []
+E   IndexError: list index out of range
+<repo>\clients\openai_client.py:51: IndexError: list index out of range
+E   ValueError: max_retries must be a non-negative integer
+
+During handling of the above exception, another exception occurred:
+E   Failed: Excepción sin normalizar: ValueError: max_retries must be a non-negative integer
+<repo>\audit\RUN-001\test_audit_offline.py:386: Failed: Excepción sin normalizar: ValueError: max_retries must be a non-negative integer
+E   Failed: Configuración aceptada: LLM_MAX_RETRIES=-1
+<repo>\audit\RUN-001\test_audit_offline.py:389: Failed: Configuración aceptada: LLM_MAX_RETRIES=-1
+E   Failed: Configuración aceptada: LLM_TIMEOUT=0
+<repo>\audit\RUN-001\test_audit_offline.py:389: Failed: Configuración aceptada: LLM_TIMEOUT=0
+E   Failed: Configuración aceptada: LLM_TIMEOUT=0
+<repo>\audit\RUN-001\test_audit_offline.py:389: Failed: Configuración aceptada: LLM_TIMEOUT=0
+E   Failed: Configuración aceptada: LLM_TIMEOUT=-1
+<repo>\audit\RUN-001\test_audit_offline.py:389: Failed: Configuración aceptada: LLM_TIMEOUT=-1
+E   Failed: Configuración aceptada: LLM_TIMEOUT=-1
+<repo>\audit\RUN-001\test_audit_offline.py:389: Failed: Configuración aceptada: LLM_TIMEOUT=-1
+E   Failed: Configuración aceptada: LLM_TIMEOUT=nan
+<repo>\audit\RUN-001\test_audit_offline.py:389: Failed: Configuración aceptada: LLM_TIMEOUT=nan
+E   Failed: Configuración aceptada: LLM_TIMEOUT=nan
+<repo>\audit\RUN-001\test_audit_offline.py:389: Failed: Configuración aceptada: LLM_TIMEOUT=nan
+E   Failed: Configuración aceptada: LLM_TIMEOUT=inf
+<repo>\audit\RUN-001\test_audit_offline.py:389: Failed: Configuración aceptada: LLM_TIMEOUT=inf
+E   Failed: Configuración aceptada: LLM_TIMEOUT=inf
+<repo>\audit\RUN-001\test_audit_offline.py:389: Failed: Configuración aceptada: LLM_TIMEOUT=inf
+E   AssertionError: LLMError(type=<ErrorType.BAD_REQUEST: 'bad_request'>, message='La API rechazó la solicitud (¿modelo o parámetros inválidos?): Error code: 408 - error simulado', provider='openai', status_code=408, retryable=False)
+    assert <ErrorType.BA...'bad_request'> == <ErrorType.TIMEOUT: 'timeout'>
+      
+      - timeout
+      + bad_request
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/bad_request HTTP 408] La API rechazó la solicitud (¿modelo o parámetros inválidos?): Error code: 408 - error simulado: APIStatusError('Error code: 408 - error simulado')
+<repo>\audit\RUN-001\test_audit_offline.py:400: AssertionError: LLMError(type=<ErrorType.BAD_REQUEST: 'bad_request'>, message='La API rechazó la solicitud (¿modelo o parámetros inválidos?): Error code: 408 - error simulado', provider='openai', status_code=408, retryable=False)
+E   AssertionError: LLMError(type=<ErrorType.BAD_REQUEST: 'bad_request'>, message='La API rechazó la solicitud (¿modelo o parámetros inválidos?): 408 error simulado (path: /v1/messages, type: error)', provider='anthropic', status_code=408, retryable=False)
+    assert <ErrorType.BA...'bad_request'> == <ErrorType.TIMEOUT: 'timeout'>
+      
+      - timeout
+      + bad_request
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR anthropic/bad_request HTTP 408] La API rechazó la solicitud (¿modelo o parámetros inválidos?): 408 error simulado (path: /v1/messages, type: error): RequestTimeoutError('408 error simulado (path: /v1/messages, type: error)')
+<repo>\audit\RUN-001\test_audit_offline.py:400: AssertionError: LLMError(type=<ErrorType.BAD_REQUEST: 'bad_request'>, message='La API rechazó la solicitud (¿modelo o parámetros inválidos?): 408 error simulado (path: /v1/messages, type: error)', provider='anthropic', status_code=408, retryable=False)
+E   AssertionError: Cuota permanente produjo 3 intentos
+    assert 3 == 1
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/quota HTTP 429] Cuota agotada: revisá el saldo o el plan de facturación de la cuenta.: RateLimitError('Error code: 429 - error simulado')
+<repo>\audit\RUN-001\test_audit_offline.py:422: AssertionError: Cuota permanente produjo 3 intentos
+E   AssertionError: Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+    assert 'tras 2 reintentos' not in 'Límite de t... a intentar.'
+      
+      'tras 2 reintentos' is contained here:
+        Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+      ?                           +++++++++++++++++
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/rate_limit HTTP 429] Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.: RateLimitError('Error code: 429 - error simulado')
+<repo>\audit\RUN-001\test_audit_offline.py:440: AssertionError: Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+E   AssertionError: Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+    assert 'tras 2 reintentos' not in 'Límite de t... a intentar.'
+      
+      'tras 2 reintentos' is contained here:
+        Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+      ?                           +++++++++++++++++
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR anthropic/rate_limit HTTP 429] Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.: RateLimitError('429 error simulado (path: /v1/messages, type: error)')
+<repo>\audit\RUN-001\test_audit_offline.py:440: AssertionError: Límite de tasa alcanzado (tras 2 reintentos). Esperá unos segundos y volvé a intentar.
+E   AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='openai', status_code=429, retryable=True)
+    assert (<ErrorType.RA... 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+      
+      - quota
+      + rate_limit)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/rate_limit HTTP 429] Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.: RateLimitError('Error code: 429 - error simulado')
+<repo>\audit\RUN-001\test_audit_offline.py:452: AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='openai', status_code=429, retryable=True)
+E   AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='openai', status_code=429, retryable=True)
+    assert (<ErrorType.RA... 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+      
+      - quota
+      + rate_limit)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/rate_limit HTTP 429] Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.: RateLimitError('Error code: 429 - error simulado')
+<repo>\audit\RUN-001\test_audit_offline.py:452: AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='openai', status_code=429, retryable=True)
+E   AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='openai', status_code=429, retryable=True)
+    assert (<ErrorType.RA... 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+      
+      - quota
+      + rate_limit)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/rate_limit HTTP 429] Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.: RateLimitError('Error code: 429 - error simulado')
+<repo>\audit\RUN-001\test_audit_offline.py:452: AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='openai', status_code=429, retryable=True)
+E   AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='openai', status_code=429, retryable=True)
+    assert (<ErrorType.RA... 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+      
+      - quota
+      + rate_limit)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/rate_limit HTTP 429] Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.: RateLimitError('Error code: 429 - error simulado')
+<repo>\audit\RUN-001\test_audit_offline.py:452: AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='openai', status_code=429, retryable=True)
+E   AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='openai', status_code=429, retryable=True)
+    assert (<ErrorType.RA... 'rate_limit'> == <ErrorType.QUOTA: 'quota'>
+      
+      - quota
+      + rate_limit)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/rate_limit HTTP 429] Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.: RateLimitError('Error code: 429 - error simulado')
+<repo>\audit\RUN-001\test_audit_offline.py:452: AssertionError: LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='openai', status_code=429, retryable=True)
+E   AssertionError: (2, [3600.0])
+    assert (2 == 1 or 3600.0 <= 120)
+     +  where 3600.0 = max([3600.0], default=0)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR anthropic/rate_limit HTTP 429] Límite de tasa alcanzado (tras 1 reintento). Esperá unos segundos y volvé a intentar.: RateLimitError('429 error simulado (path: /v1/messages, type: error)')
+<repo>\audit\RUN-001\test_audit_offline.py:495: AssertionError: (2, [3600.0])
+E   AssertionError: assert ('AUDIT_FAKE_SECRET_MARKER' not in '[ERROR open...ECRET_MARKER'
+      
+      'AUDIT_FAKE_SECRET_MARKER' is contained here:
+        ode: 400 - AUDIT_FAKE_SECRET_MARKER)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/bad_request HTTP 400] La API rechazó la solicitud (¿modelo o parámetros inválidos?): Error code: 400 - AUDIT_FAKE_SECRET_MARKER: BadRequestError('Error code: 400 - AUDIT_FAKE_SECRET_MARKER')
+<repo>\audit\RUN-001\test_audit_offline.py:510: AssertionError: assert ('AUDIT_FAKE_SECRET_MARKER' not in '[ERROR open...ECRET_MARKER'
+E   AssertionError: assert ('AUDIT_FAKE_SECRET_MARKER' not in '[ERROR anth...type: error)'
+      
+      'AUDIT_FAKE_SECRET_MARKER' is contained here:
+        os?): 400 AUDIT_FAKE_SECRET_MARKER (path: /v1/messages, type: error)
+      ?           ++++++++++++++++++++++++)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR anthropic/bad_request HTTP 400] La API rechazó la solicitud (¿modelo o parámetros inválidos?): 400 AUDIT_FAKE_SECRET_MARKER (path: /v1/messages, type: error): BadRequestError('400 AUDIT_FAKE_SECRET_MARKER (path: /v1/messages, type: error)')
+<repo>\audit\RUN-001\test_audit_offline.py:510: AssertionError: assert ('AUDIT_FAKE_SECRET_MARKER' not in '[ERROR anth...type: error)'
+E   assert 0 != 0
+     +  where 0 = <function run at 0x00000233F7C223E0>(<coroutine object test_cli_reports_failure_if_stream_fails.<locals>.run at 0x00000233FDDE87C0>)
+     +    where <function run at 0x00000233F7C223E0> = asyncio.run
+     +    and   <coroutine object test_cli_reports_failure_if_stream_fails.<locals>.run at 0x00000233FDDE87C0> = <function test_cli_reports_failure_if_stream_fails.<locals>.run at 0x00000233F97B1080>()
+---------------------------- Captured stdout call -----------------------------
+Proveedor: openai | Modelo: test-model
+Pregunta: ¿Qué es la entropía?
+
+=== Modo normal (generate) ===
+hola
+
+[0.0s | tokens entrada=2 salida=1 | fin=stop]
+
+=== Modo streaming (stream) ===
+[ERROR openai/server HTTP 503] Error del servidor del proveedor. Probá de nuevo más tarde.
+[0.0s]
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:131 [ERROR openai/server HTTP 503] Error del servidor del proveedor. Probá de nuevo más tarde.: InternalServerError('Error code: 503 - error simulado')
+<repo>\audit\RUN-001\test_audit_offline.py:525: assert 0 != 0
+=========================== short test summary info ===========================
+FAILED audit/RUN-001/test_audit_offline.py::test_midstream_failure_is_normalized_and_closed[error_event-server-OpenAIClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_midstream_failure_is_normalized_and_closed[error_event-server-AnthropicClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_stream_early_aclose_releases_response[OpenAIClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_truncated_stream_is_reported_as_error[OpenAIClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_truncated_stream_is_reported_as_error[AnthropicClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_refusal_generate[OpenAIClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_openai_refusal_stream - Asse...
+FAILED audit/RUN-001/test_audit_offline.py::test_empty_openai_choices_controlled
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_MAX_RETRIES--1-OpenAIClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_MAX_RETRIES--1-AnthropicClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-0-OpenAIClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-0-AnthropicClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT--1-OpenAIClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT--1-AnthropicClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-nan-OpenAIClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-nan-AnthropicClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-inf-OpenAIClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_manager_rejects_invalid_robustness_config[LLM_TIMEOUT-inf-AnthropicClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_status_classification[408-timeout-OpenAIClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_status_classification[408-timeout-AnthropicClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_permanent_quota_does_not_retry
+FAILED audit/RUN-001/test_audit_offline.py::test_retry_message_matches_actual_attempts[OpenAIClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_retry_message_matches_actual_attempts[AnthropicClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[credit_balance_exhausted]
+FAILED audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[organization_spend_limit_exceeded]
+FAILED audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[project_spend_limit_exceeded]
+FAILED audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[api_key_spend_limit_exceeded]
+FAILED audit/RUN-001/test_audit_offline.py::test_openai_documented_billing_codes[organization_usage_limit_exceeded]
+FAILED audit/RUN-001/test_audit_offline.py::test_anthropic_long_retry_after_is_bounded
+FAILED audit/RUN-001/test_audit_offline.py::test_error_response_does_not_expose_echoed_secret[OpenAIClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_error_response_does_not_expose_echoed_secret[AnthropicClient]
+FAILED audit/RUN-001/test_audit_offline.py::test_cli_reports_failure_if_stream_fails
+32 failed, 38 passed in 5.20s

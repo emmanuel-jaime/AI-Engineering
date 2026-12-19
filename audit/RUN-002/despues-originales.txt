@@ -1,0 +1,39 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 30 items
+
+tests/test_clients.py::test_openai_generate PASSED                       [  3%]
+tests/test_clients.py::test_openai_stream_yields_chunks_in_order PASSED  [  6%]
+tests/test_clients.py::test_anthropic_generate_moves_system_prompt PASSED [ 10%]
+tests/test_clients.py::test_anthropic_stream_yields_chunks_in_order PASSED [ 13%]
+tests/test_clients.py::test_anthropic_refusal_is_a_controlled_error PASSED [ 16%]
+tests/test_clients.py::test_errors_do_not_raise[handler-rate_limit-OpenAIClient] PASSED [ 20%]
+tests/test_clients.py::test_errors_do_not_raise[handler-rate_limit-AnthropicClient] PASSED [ 23%]
+tests/test_clients.py::test_errors_do_not_raise[handler-authentication-OpenAIClient] PASSED [ 26%]
+tests/test_clients.py::test_errors_do_not_raise[handler-authentication-AnthropicClient] PASSED [ 30%]
+tests/test_clients.py::test_errors_do_not_raise[handler-bad_request-OpenAIClient] PASSED [ 33%]
+tests/test_clients.py::test_errors_do_not_raise[handler-bad_request-AnthropicClient] PASSED [ 36%]
+tests/test_clients.py::test_errors_do_not_raise[handler-server-OpenAIClient] PASSED [ 40%]
+tests/test_clients.py::test_errors_do_not_raise[handler-server-AnthropicClient] PASSED [ 43%]
+tests/test_clients.py::test_errors_do_not_raise[connection_refused-network-OpenAIClient] PASSED [ 46%]
+tests/test_clients.py::test_errors_do_not_raise[connection_refused-network-AnthropicClient] PASSED [ 50%]
+tests/test_clients.py::test_sdk_retries_rate_limit_then_succeeds PASSED  [ 53%]
+tests/test_clients.py::test_openai_insufficient_quota PASSED             [ 56%]
+tests/test_schemas_and_manager.py::test_temperature_must_be_between_0_and_2[-0.1] PASSED [ 60%]
+tests/test_schemas_and_manager.py::test_temperature_must_be_between_0_and_2[2.1] PASSED [ 63%]
+tests/test_schemas_and_manager.py::test_max_tokens_must_be_positive[0] PASSED [ 66%]
+tests/test_schemas_and_manager.py::test_max_tokens_must_be_positive[-5] PASSED [ 70%]
+tests/test_schemas_and_manager.py::test_chat_message_rejects_unknown_role_and_empty_content PASSED [ 73%]
+tests/test_schemas_and_manager.py::test_validate_messages_accepts_dicts PASSED [ 76%]
+tests/test_schemas_and_manager.py::test_manager_picks_client_from_env[openai-OpenAIClient] PASSED [ 80%]
+tests/test_schemas_and_manager.py::test_manager_picks_client_from_env[Anthropic-AnthropicClient] PASSED [ 83%]
+tests/test_schemas_and_manager.py::test_manager_reads_optional_settings PASSED [ 86%]
+tests/test_schemas_and_manager.py::test_manager_requires_provider PASSED [ 90%]
+tests/test_schemas_and_manager.py::test_manager_rejects_unknown_provider PASSED [ 93%]
+tests/test_schemas_and_manager.py::test_manager_requires_api_key PASSED  [ 96%]
+tests/test_schemas_and_manager.py::test_manager_rejects_invalid_temperature PASSED [100%]
+
+============================= 30 passed in 5.58s ==============================

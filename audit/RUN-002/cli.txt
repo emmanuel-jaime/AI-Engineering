@@ -1,0 +1,27 @@
+### CLI: timeout inválido
+Error de configuración: Configuración inválida en el .env:
+1 validation error for ClientOptions
+timeout
+exit=1
+### CLI: openai contra puerto cerrado (127.0.0.1:9), 1 reintento
+Proveedor: openai | Modelo: gpt-4o-mini
+Pregunta: ¿Qué es la entropía?
+
+=== Modo normal (generate) ===
+[ERROR openai/network] No se pudo conectar con la API (tras 1 reintento). Revisá tu conexión a internet.
+
+=== Modo streaming (stream) ===
+[ERROR openai/network] No se pudo conectar con la API (tras 1 reintento). Revisá tu conexión a internet.
+[4.5s]
+exit=2
+### CLI: anthropic contra puerto cerrado (127.0.0.1:9), 1 reintento
+Proveedor: anthropic | Modelo: claude-opus-5-5
+Pregunta: ¿Qué es la entropía?
+
+=== Modo normal (generate) ===
+[ERROR anthropic/network] No se pudo conectar con la API (tras 1 reintento). Revisá tu conexión a internet.
+
+=== Modo streaming (stream) ===
+[ERROR anthropic/network] No se pudo conectar con la API (tras 1 reintento). Revisá tu conexión a internet.
+[4.5s]
+exit=2
