@@ -1,0 +1,197 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- <temporal>\venv\Scripts\python.exe
+rootdir: <temporal>\checkout
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 16 items
+
+audit/RUN-003/test_independiente.py::test_retry_after_date_respects_60_second_cap[http-date-OpenAIClient] openai http-date: intentos=1 esperas=[] retry_after=88.87987
+PASSED
+audit/RUN-003/test_independiente.py::test_retry_after_date_respects_60_second_cap[http-date-AnthropicClient] anthropic http-date: intentos=1 esperas=[] retry_after=89.729116
+PASSED
+audit/RUN-003/test_independiente.py::test_retry_after_date_respects_60_second_cap[obsolete-http-date-OpenAIClient] openai obsolete-http-date: intentos=2 esperas=[89.72011542320251] retry_after=None
+FAILED
+audit/RUN-003/test_independiente.py::test_retry_after_date_respects_60_second_cap[obsolete-http-date-AnthropicClient] anthropic obsolete-http-date: intentos=2 esperas=[89.97101521492004] retry_after=None
+FAILED
+audit/RUN-003/test_independiente.py::test_anthropic_nonfinite_retry_header_cannot_schedule_unbounded_wait[inf] anthropic inf: esperas=[4294967.0]
+FAILED
+audit/RUN-003/test_independiente.py::test_anthropic_nonfinite_retry_header_cannot_schedule_unbounded_wait[1e309] anthropic 1e309: esperas=[4294967.0]
+FAILED
+audit/RUN-003/test_independiente.py::test_openai_fallback_from_negative_millisecond_hint_respects_cap openai fallback: esperas=[90.0]
+FAILED
+audit/RUN-003/test_independiente.py::test_empty_sse_body_is_controlled_incomplete[OpenAIClient] PASSED
+audit/RUN-003/test_independiente.py::test_empty_sse_body_is_controlled_incomplete[AnthropicClient] FAILED
+audit/RUN-003/test_independiente.py::test_credential_shaped_request_id_cannot_leak[OpenAIClient] openai: marcador en error=True, en log=True
+FAILED
+audit/RUN-003/test_independiente.py::test_credential_shaped_request_id_cannot_leak[AnthropicClient] anthropic: marcador en error=True, en log=True
+FAILED
+audit/RUN-003/test_independiente.py::test_valid_request_id_remains_available_for_diagnostics[OpenAIClient] PASSED
+audit/RUN-003/test_independiente.py::test_valid_request_id_remains_available_for_diagnostics[AnthropicClient] PASSED
+audit/RUN-003/test_independiente.py::test_openai_null_message_in_success_body_is_controlled FAILED
+audit/RUN-003/test_independiente.py::test_real_loopback_aclose_disconnects_partial_stream[OpenAIClient] PASSED
+audit/RUN-003/test_independiente.py::test_real_loopback_aclose_disconnects_partial_stream[AnthropicClient] PASSED
+
+================================== FAILURES ===================================
+_ test_retry_after_date_respects_60_second_cap[obsolete-http-date-OpenAIClient] _
+audit\RUN-003\test_independiente.py:98: in test_retry_after_date_respects_60_second_cap
+    asyncio.run(run())
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-003\test_independiente.py:96: in run
+    assert calls == 1 and not delays
+E   assert (2 == 1)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=1 request_id=None
+_ test_retry_after_date_respects_60_second_cap[obsolete-http-date-AnthropicClient] _
+audit\RUN-003\test_independiente.py:98: in test_retry_after_date_respects_60_second_cap
+    asyncio.run(run())
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-003\test_independiente.py:96: in run
+    assert calls == 1 and not delays
+E   assert (2 == 1)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=1 request_id=None
+__ test_anthropic_nonfinite_retry_header_cannot_schedule_unbounded_wait[inf] __
+audit\RUN-003\test_independiente.py:115: in test_anthropic_nonfinite_retry_header_cannot_schedule_unbounded_wait
+    asyncio.run(run())
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-003\test_independiente.py:113: in run
+    assert all(delay <= 60 for delay in delays), delays
+E   AssertionError: [4294967.0]
+E   assert False
+E    +  where False = all(<generator object test_anthropic_nonfinite_retry_header_cannot_schedule_unbounded_wait.<locals>.run.<locals>.<genexpr> at 0x0000028EE27B9CB0>)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=1 request_id=None
+_ test_anthropic_nonfinite_retry_header_cannot_schedule_unbounded_wait[1e309] _
+audit\RUN-003\test_independiente.py:115: in test_anthropic_nonfinite_retry_header_cannot_schedule_unbounded_wait
+    asyncio.run(run())
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-003\test_independiente.py:113: in run
+    assert all(delay <= 60 for delay in delays), delays
+E   AssertionError: [4294967.0]
+E   assert False
+E    +  where False = all(<generator object test_anthropic_nonfinite_retry_header_cannot_schedule_unbounded_wait.<locals>.run.<locals>.<genexpr> at 0x0000028EE214D2F0>)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=1 request_id=None
+______ test_openai_fallback_from_negative_millisecond_hint_respects_cap _______
+audit\RUN-003\test_independiente.py:132: in test_openai_fallback_from_negative_millisecond_hint_respects_cap
+    asyncio.run(run())
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-003\test_independiente.py:130: in run
+    assert all(delay <= 60 for delay in delays), delays
+E   AssertionError: [90.0]
+E   assert False
+E    +  where False = all(<generator object test_openai_fallback_from_negative_millisecond_hint_respects_cap.<locals>.run.<locals>.<genexpr> at 0x0000028EDF0979F0>)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=1 request_id=None
+________ test_empty_sse_body_is_controlled_incomplete[AnthropicClient] ________
+audit\RUN-003\test_independiente.py:143: in test_empty_sse_body_is_controlled_incomplete
+    asyncio.run(run())
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-003\test_independiente.py:139: in run
+    chunks = [chunk async for chunk in client.stream(MESSAGES)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+clients\anthropic_client.py:84: in stream
+    final = await response_stream.get_final_message()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\venv\Lib\site-packages\anthropic\lib\streaming\_messages.py:272: in get_final_message
+    assert self.__final_message_snapshot is not None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_________ test_credential_shaped_request_id_cannot_leak[OpenAIClient] _________
+audit\RUN-003\test_independiente.py:159: in test_credential_shaped_request_id_cannot_leak
+    assert marker not in response.error.model_dump_json()
+E   assert 'sk-FAKE_AUD...R_0123456789' not in '{"type":"ba...0123456789"}'
+E     
+E     'sk-FAKE_AUDIT_ONLY_MARKER_0123456789' is contained here:
+E       {"type":"bad_request","message":"La API rechazó la solicitud: revisá el modelo y los parámetros.","provider":"openai","status_code":400,"retryable":false,"retries":0,"retry_after":null,"request_id":"sk-FAKE_AUDIT_ONLY_MARKER_0123456789"}
+E     ?                                                                                                                                                                                                        ++++++++++++++++++++++++++++++++++++
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=bad_request status=400 retries=0 request_id=sk-FAKE_AUDIT_ONLY_MARKER_0123456789
+_______ test_credential_shaped_request_id_cannot_leak[AnthropicClient] ________
+audit\RUN-003\test_independiente.py:159: in test_credential_shaped_request_id_cannot_leak
+    assert marker not in response.error.model_dump_json()
+E   assert 'sk-FAKE_AUD...R_0123456789' not in '{"type":"ba...0123456789"}'
+E     
+E     'sk-FAKE_AUDIT_ONLY_MARKER_0123456789' is contained here:
+E       {"type":"bad_request","message":"La API rechazó la solicitud: revisá el modelo y los parámetros.","provider":"anthropic","status_code":400,"retryable":false,"retries":0,"retry_after":null,"request_id":"sk-FAKE_AUDIT_ONLY_MARKER_0123456789"}
+E     ?                                                                                                                                                                                                           ++++++++++++++++++++++++++++++++++++
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=bad_request status=400 retries=0 request_id=sk-FAKE_AUDIT_ONLY_MARKER_0123456789
+___________ test_openai_null_message_in_success_body_is_controlled ____________
+audit\RUN-003\test_independiente.py:185: in test_openai_null_message_in_success_body_is_controlled
+    asyncio.run(run())
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+audit\RUN-003\test_independiente.py:182: in run
+    result = await client.generate(MESSAGES)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+clients\openai_client.py:65: in generate
+    result.content = choice.message.content or ""
+                     ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'content'
+=========================== short test summary info ===========================
+FAILED audit/RUN-003/test_independiente.py::test_retry_after_date_respects_60_second_cap[obsolete-http-date-OpenAIClient]
+FAILED audit/RUN-003/test_independiente.py::test_retry_after_date_respects_60_second_cap[obsolete-http-date-AnthropicClient]
+FAILED audit/RUN-003/test_independiente.py::test_anthropic_nonfinite_retry_header_cannot_schedule_unbounded_wait[inf]
+FAILED audit/RUN-003/test_independiente.py::test_anthropic_nonfinite_retry_header_cannot_schedule_unbounded_wait[1e309]
+FAILED audit/RUN-003/test_independiente.py::test_openai_fallback_from_negative_millisecond_hint_respects_cap
+FAILED audit/RUN-003/test_independiente.py::test_empty_sse_body_is_controlled_incomplete[AnthropicClient]
+FAILED audit/RUN-003/test_independiente.py::test_credential_shaped_request_id_cannot_leak[OpenAIClient]
+FAILED audit/RUN-003/test_independiente.py::test_credential_shaped_request_id_cannot_leak[AnthropicClient]
+FAILED audit/RUN-003/test_independiente.py::test_openai_null_message_in_success_body_is_controlled
+========================= 9 failed, 7 passed in 9.99s =========================

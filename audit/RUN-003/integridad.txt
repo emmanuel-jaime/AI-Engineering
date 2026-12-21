@@ -1,0 +1,31 @@
+﻿HEAD cc9386f2ef7421e403915040a1140372141d6315
+origin/master cc9386f2ef7421e403915040a1140372141d6315
+Mismo padre True
+Archivos distintos 4
+Archivos sin cambio 33
+audit/RUN-001/resultados-loopback.txt solo reemplazo literal de ruta True igualdad exacta de bytes después del reemplazo True líneas 18 18
+audit/RUN-001/resultados-offline.txt solo reemplazo literal de ruta True igualdad exacta de bytes después del reemplazo True líneas 760 760
+audit/RUN-001/resultados-originales.txt solo reemplazo literal de ruta True igualdad exacta de bytes después del reemplazo True líneas 57 57
+audit/RUN-002/INFORME.md operaciones de edición [('insert', 167, 167, 167, 169)]
+  líneas modificadas antes/después 168 167 168 169 tipo insert
+
+Comparación de pruebas originales con huellas RUN-001 (LF/CRLF)
+tests/test_schemas_and_manager.py True
+tests/test_clients.py revirtiendo exclusivamente el fixture True
+
+Escaneo de indicios en los archivos versionados (no se muestran valores)
+Revisión cc9386f archivos 37
+  tests/test_regressions_run002.py | correo electrónico | 1 (todos de ejemplo)
+Totales {'clave OpenAI/Anthropic': 0, 'token GitHub': 0, 'clave AWS': 0, 'clave privada': 0, 'token bearer literal': 0, 'ruta de perfil personal': 0, 'correo electrónico': 1}
+Revisión 078a057 archivos 37
+  audit/RUN-001/resultados-loopback.txt | ruta de perfil personal | 2
+  audit/RUN-001/resultados-offline.txt | ruta de perfil personal | 2
+  audit/RUN-001/resultados-originales.txt | ruta de perfil personal | 2
+  tests/test_regressions_run002.py | correo electrónico | 1 (todos de ejemplo)
+Totales {'clave OpenAI/Anthropic': 0, 'token GitHub': 0, 'clave AWS': 0, 'clave privada': 0, 'token bearer literal': 0, 'ruta de perfil personal': 6, 'correo electrónico': 1}
+Revisión 6475518 archivos 1
+Totales {'clave OpenAI/Anthropic': 0, 'token GitHub': 0, 'clave AWS': 0, 'clave privada': 0, 'token bearer literal': 0, 'ruta de perfil personal': 0, 'correo electrónico': 0}
+
+Metadatos de los commits públicos (sin valores personales)
+cc9386f ['noreply', 'noreply']
+6475518 ['noreply', 'noreply']

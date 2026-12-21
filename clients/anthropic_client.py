@@ -81,12 +81,19 @@ class AnthropicClient(BaseLLMClient):
                 async for text in response_stream.text_stream:
                     emitted = True
                     yield text
-                final = await response_stream.get_final_message()
+                try:
+                    final = await response_stream.get_final_message()
+                except AssertionError:
+                    # El SDK no pudo ensamblar un mensaje (el stream terminó sin
+                    # message_start). Con `python -O` devuelve None en lugar de fallar.
+                    final = None
         except anthropic.AnthropicError as exc:
             yield self._stream_error(self._to_llm_error(exc), emitted)
             return
 
-        if final.stop_reason == "refusal":
+        if final is None:
+            yield self._stream_error(self._logical_error(ErrorType.INCOMPLETE, retryable=True), emitted)
+        elif final.stop_reason == "refusal":
             yield self._stream_error(self._logical_error(ErrorType.REFUSAL), emitted)
         elif final.stop_reason is None:
             # El stream se cortó antes de message_delta/message_stop: respuesta incompleta.

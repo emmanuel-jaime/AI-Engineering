@@ -57,7 +57,8 @@ class OpenAIClient(BaseLLMClient):
             if usage
             else None,
         )
-        if not completion.choices:
+        # Sin elecciones o con una elección sin mensaje no hay nada utilizable.
+        if not completion.choices or completion.choices[0].message is None:
             result.error = self._logical_error(ErrorType.INVALID_RESPONSE)
             return result
 

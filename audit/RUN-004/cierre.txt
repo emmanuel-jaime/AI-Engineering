@@ -1,0 +1,55 @@
+﻿> .venv/Scripts/python.exe -B -m pytest -p no:cacheprovider -q --tb=short audit/RUN-004/test_cierre.py
+FF.F......FF..                                                           [100%]
+================================== FAILURES ===================================
+_ test_maximum_finite_hint_is_reported_with_nonfinite_candidate[OpenAIClient] _
+audit\RUN-004\test_cierre.py:64: in test_maximum_finite_hint_is_reported_with_nonfinite_candidate
+    assert result.error.retry_after == 91, "La demora finita quedó fuera del informe"
+E   AssertionError: La demora finita quedó fuera del informe
+E   assert None == 91
+E    +  where None = LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='openai', status_code=429, retryable=True, retries=0, retry_after=None, request_id=None).retry_after
+E    +    where LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='openai', status_code=429, retryable=True, retries=0, retry_after=None, request_id=None) = LLMResponse(provider='openai', model='audit-model', content='', finish_reason=None, usage=None, error=LLMError(type=<E... volvé a intentar.', provider='openai', status_code=429, retryable=True, retries=0, retry_after=None, request_id=None)).error
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:216 llm_error provider=openai type=rate_limit status=429 retries=0 request_id=None
+_ test_maximum_finite_hint_is_reported_with_nonfinite_candidate[AnthropicClient] _
+audit\RUN-004\test_cierre.py:64: in test_maximum_finite_hint_is_reported_with_nonfinite_candidate
+    assert result.error.retry_after == 91, "La demora finita quedó fuera del informe"
+E   AssertionError: La demora finita quedó fuera del informe
+E   assert None == 91
+E    +  where None = LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='anthropic', status_code=429, retryable=True, retries=0, retry_after=None, request_id=None).retry_after
+E    +    where LLMError(type=<ErrorType.RATE_LIMIT: 'rate_limit'>, message='Límite de tasa alcanzado. Esperá unos segundos y volvé a intentar.', provider='anthropic', status_code=429, retryable=True, retries=0, retry_after=None, request_id=None) = LLMResponse(provider='anthropic', model='audit-model', content='', finish_reason=None, usage=None, error=LLMError(type...lvé a intentar.', provider='anthropic', status_code=429, retryable=True, retries=0, retry_after=None, request_id=None)).error
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:216 llm_error provider=anthropic type=rate_limit status=429 retries=0 request_id=None
+_________________ test_rfc850_century_uses_sdk_calendar[2070] _________________
+audit\RUN-004\test_cierre.py:90: in test_rfc850_century_uses_sdk_calendar
+    assert all(delay <= 60 for delay in observed), f"Demoras calculadas por el SDK: {observed}"
+E   AssertionError: Demoras calculadas por el SDK: [90.0]
+E   assert False
+E    +  where False = all(<generator object test_rfc850_century_uses_sdk_calendar.<locals>.<genexpr> at <memoria>>)
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:216 llm_error provider=openai type=rate_limit status=429 retries=1 request_id=None
+_______ test_opaque_request_id_is_preserved[req_5ToKen7QA-OpenAIClient] _______
+audit\RUN-004\test_cierre.py:179: in test_opaque_request_id_is_preserved
+    assert result.error.request_id == request_id, "Se perdió un identificador opaco de diagnóstico"
+E   AssertionError: Se perdió un identificador opaco de diagnóstico
+E   assert None == 'req_5ToKen7QA'
+E    +  where None = LLMError(type=<ErrorType.BAD_REQUEST: 'bad_request'>, message='La API rechazó la solicitud: revisá el modelo y los parámetros.', provider='openai', status_code=400, retryable=False, retries=0, retry_after=None, request_id=None).request_id
+E    +    where LLMError(type=<ErrorType.BAD_REQUEST: 'bad_request'>, message='La API rechazó la solicitud: revisá el modelo y los parámetros.', provider='openai', status_code=400, retryable=False, retries=0, retry_after=None, request_id=None) = LLMResponse(provider='openai', model='audit-model', content='', finish_reason=None, usage=None, error=LLMError(type=<E...y los parámetros.', provider='openai', status_code=400, retryable=False, retries=0, retry_after=None, request_id=None)).error
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:216 llm_error provider=openai type=bad_request status=400 retries=0 request_id=None
+_____ test_opaque_request_id_is_preserved[req_5ToKen7QA-AnthropicClient] ______
+audit\RUN-004\test_cierre.py:179: in test_opaque_request_id_is_preserved
+    assert result.error.request_id == request_id, "Se perdió un identificador opaco de diagnóstico"
+E   AssertionError: Se perdió un identificador opaco de diagnóstico
+E   assert None == 'req_5ToKen7QA'
+E    +  where None = LLMError(type=<ErrorType.BAD_REQUEST: 'bad_request'>, message='La API rechazó la solicitud: revisá el modelo y los parámetros.', provider='anthropic', status_code=400, retryable=False, retries=0, retry_after=None, request_id=None).request_id
+E    +    where LLMError(type=<ErrorType.BAD_REQUEST: 'bad_request'>, message='La API rechazó la solicitud: revisá el modelo y los parámetros.', provider='anthropic', status_code=400, retryable=False, retries=0, retry_after=None, request_id=None) = LLMResponse(provider='anthropic', model='audit-model', content='', finish_reason=None, usage=None, error=LLMError(type...os parámetros.', provider='anthropic', status_code=400, retryable=False, retries=0, retry_after=None, request_id=None)).error
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:216 llm_error provider=anthropic type=bad_request status=400 retries=0 request_id=None
+=========================== short test summary info ===========================
+FAILED audit/RUN-004/test_cierre.py::test_maximum_finite_hint_is_reported_with_nonfinite_candidate[OpenAIClient]
+FAILED audit/RUN-004/test_cierre.py::test_maximum_finite_hint_is_reported_with_nonfinite_candidate[AnthropicClient]
+FAILED audit/RUN-004/test_cierre.py::test_rfc850_century_uses_sdk_calendar[2070]
+FAILED audit/RUN-004/test_cierre.py::test_opaque_request_id_is_preserved[req_5ToKen7QA-OpenAIClient]
+FAILED audit/RUN-004/test_cierre.py::test_opaque_request_id_is_preserved[req_5ToKen7QA-AnthropicClient]
+5 failed, 9 passed in 6.37s
+Exit code: 1

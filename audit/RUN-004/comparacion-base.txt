@@ -1,0 +1,150 @@
+﻿> .venv/Scripts/python.exe -B audit/RUN-004/comparar_base.py
+Revisi�n: cc9386f2ef7421e403915040a1140372141d6315 | cwd: <base>
+Comando: python -B -m pytest -p no:cacheprovider -q --tb=line tests\test_regressions_run003.py -k test_n01
+..FF..FFFF.FFF..FFFFFFFFFFFFFF................                           [100%]
+================================== FAILURES ===================================
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9970EA0>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9971580>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A8A200>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276CC986980>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A8A2A0>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A8A520>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276CC985B20>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A8AAC0>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A8ACA0>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A887C0>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A88220>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A89080>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A8A200>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A884A0>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A8BEC0>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A8B740>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A89800>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A88E00>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A880E0>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9AA76A0>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   assert (3 == 1)
+     +  where 3 = <function counting.<locals>.wrapper at 0x00000276C9A8A200>.calls
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:143: assert (3 == 1)
+E   TypeError: '<' not supported between instances of 'int' and 'NoneType'
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:151: TypeError: '<' not supported between instances of 'int' and 'NoneType'
+E   TypeError: '<' not supported between instances of 'int' and 'NoneType'
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=anthropic type=rate_limit status=429 retries=2 request_id=None
+<base>\tests\test_regressions_run003.py:151: TypeError: '<' not supported between instances of 'int' and 'NoneType'
+=========================== short test summary info ===========================
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[fecha-asctime-90s-OpenAIClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[fecha-asctime-90s-AnthropicClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[segundos-inf-OpenAIClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[segundos-inf-AnthropicClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[segundos-Infinity-OpenAIClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[segundos-Infinity-AnthropicClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[segundos-desborde-1e309-AnthropicClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-inf-OpenAIClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-inf-AnthropicClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-negativo-con-segundos-90-OpenAIClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-negativo-con-segundos-90-AnthropicClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-nan-con-segundos-90-OpenAIClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-nan-con-segundos-90-AnthropicClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-guion-bajo-con-segundos-90-OpenAIClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-guion-bajo-con-segundos-90-AnthropicClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-digitos-unicode-con-segundos-90-OpenAIClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-digitos-unicode-con-segundos-90-AnthropicClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-subdesborde-negativo-con-segundos-90-OpenAIClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-subdesborde-negativo-con-segundos-90-AnthropicClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-inf-con-segundos-5-OpenAIClient]
+FAILED tests/test_regressions_run003.py::test_n01_excessive_retry_hint_is_not_retried[ms-inf-con-segundos-5-AnthropicClient]
+FAILED tests/test_regressions_run003.py::test_n01_asctime_wait_is_reported_to_caller[OpenAIClient]
+FAILED tests/test_regressions_run003.py::test_n01_asctime_wait_is_reported_to_caller[AnthropicClient]
+23 failed, 23 passed, 37 deselected in 5.24s
+Exit code: 1
+Revisi�n: �rbol local | cwd: <repo>
+Comando: python -B -m pytest -p no:cacheprovider -q --tb=line tests\test_regressions_run003.py -k test_n01
+..............................................                           [100%]
+46 passed, 37 deselected in 5.10s
+Exit code: 0
+Exit code: 0

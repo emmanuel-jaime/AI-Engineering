@@ -1,0 +1,6 @@
+﻿> .venv/Scripts/python.exe -B -m pytest -p no:cacheprovider -q tests audit/RUN-001/test_audit_offline.py audit/RUN-001/test_audit_loopback.py --ignore=tests/test_regressions_run003.py
+........................................................................ [ 39%]
+........................................................................ [ 78%]
+.......................................                                  [100%]
+183 passed in 13.55s
+Exit code: 0

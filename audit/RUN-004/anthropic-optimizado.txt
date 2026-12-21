@@ -1,0 +1,11 @@
+﻿> .venv/Scripts/python.exe -O -B -m pytest -p no:cacheprovider -q tests/test_regressions_run003.py -k empty_sse_body_is_incomplete_stream_error or anthropic_empty_stream_closes_response
+...                                                                      [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\_pytest\config\__init__.py:1508
+  <repo>\.venv\Lib\site-packages\_pytest\config\__init__.py:1508: PytestConfigWarning: assertions not in test modules or plugins will be ignored because assert statements are not executed by the underlying Python interpreter (are you using python -O?)
+  
+    self._warn_about_missing_assertion(mode)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 80 deselected, 1 warning in 15.56s
+Exit code: 0

@@ -1,0 +1,35 @@
+Revisión archivada: cc9386f2ef7421e403915040a1140372141d6315
+Entorno temporal recién creado con uv venv y Python 3.12.14.
+Comando: uv pip install --offline --python <temporal>\venv\Scripts\python.exe -r <temporal>\checkout\requirements-dev.txt
+Using Python 3.12.14 environment at: <temporal>\venv
+Resolved 24 packages in 84ms
+Installed 24 packages in 2.83s
+ + annotated-types==0.8.0
+ + anthropic==2.23.0
+ + anyio==4.16.0
+ + colorama==0.4.6
+ + docstring-parser==0.18.0
+ + h11==0.16.0
+ + httpcore2==2.18.1
+ + httpx2==2.18.1
+ + idna==3.22
+ + iniconfig==2.3.1
+ + jiter==0.21.0
+ + openai==3.74.1
+ + opentelemetry-api==1.46.2
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + python-dotenv==1.2.4
+ + sniffio==1.3.1
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+
+Comprobación posterior: uv --no-cache pip check --python <temporal>\venv\Scripts\python.exe
+Checked 24 packages in 215ms
+All installed packages are compatible
+Comparación con RUN-001/entorno.txt: 24 paquetes en ambos conjuntos; 0 diferencias de versión.

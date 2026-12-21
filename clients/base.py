@@ -4,10 +4,10 @@ import json
 import logging
 import math
 import re
+import time
 from abc import ABC, abstractmethod
 from collections.abc import AsyncIterator
-from email.utils import parsedate_to_datetime
-from datetime import datetime, timezone
+from email.utils import mktime_tz, parsedate_tz
 from types import ModuleType
 from typing import Any, ClassVar, Self
 
@@ -29,7 +29,8 @@ logger = logging.getLogger(__name__)
 
 # Espera máxima que aceptamos de un encabezado Retry-After. Si el proveedor pide
 # más, no se reintenta: se devuelve el error con `retry_after` para que el
-# llamador decida. (El SDK de OpenAI corta en 120 s; el de Anthropic no tiene tope.)
+# llamador decida. (El SDK de OpenAI respeta esperas de hasta 120 s; el de
+# Anthropic, de hasta unos 49 días.)
 MAX_RETRY_AFTER_SECONDS = 60.0
 
 # Errores 429 que no se resuelven esperando: requieren acción sobre la facturación.
@@ -211,9 +212,11 @@ class BaseLLMClient(ABC):
 
     def _log(self, error: LLMError) -> None:
         # Solo campos controlados: nunca el mensaje ni el cuerpo que envió el proveedor.
+        # El request ID pasa por el mismo filtro que en el error estructurado.
         logger.warning(
             "llm_error provider=%s type=%s status=%s retries=%s request_id=%s",
-            error.provider, error.type, error.status_code, error.retries, error.request_id,
+            error.provider, error.type, error.status_code, error.retries,
+            _sanitize_request_id(error.request_id),
         )
 
     def _error_response(self, exc: Exception, config: ModelConfig) -> LLMResponse:
@@ -253,8 +256,10 @@ def install_retry_guard(http_client: httpx2.AsyncClient) -> httpx2.AsyncClient:
 async def _retry_guard(response: httpx2.Response) -> None:
     if response.status_code < 400:
         return
-    retry_after = _parse_retry_after(response.headers)
-    stop = retry_after is not None and retry_after > MAX_RETRY_AFTER_SECONDS
+    # Se toma la mayor interpretación de las cabeceras: si alguna supera el tope, no se
+    # reintenta. `inf > 60` es True: una espera infinita o desbordada también corta.
+    hint = _retry_after_hint(response.headers)
+    stop = hint is not None and hint > MAX_RETRY_AFTER_SECONDS
     if not stop and response.status_code == 429:
         await response.aread()
         try:
@@ -301,29 +306,107 @@ def _retries_taken(exc: Exception) -> int:
 
 
 def _parse_retry_after(headers: httpx2.Headers) -> float | None:
-    """Segundos que pide esperar el proveedor (retry-after-ms, retry-after o fecha HTTP)."""
-    seconds = _raw_retry_after(headers)
-    return seconds if seconds is not None and math.isfinite(seconds) and seconds > 0 else None
+    """La mayor espera finita y positiva que pide el proveedor (para informar), o None.
+
+    Se elige aparte del máximo que usa el guard: una señal infinita corta los
+    reintentos, pero no debe ocultar una espera finita que sí se puede informar.
+    """
+    finite = [s for s in _retry_after_candidates(headers) if math.isfinite(s) and s > 0]
+    return max(finite) if finite else None
 
 
-def _raw_retry_after(headers: httpx2.Headers) -> float | None:
-    if (ms := headers.get("retry-after-ms")) is not None:
+def _retry_after_hint(headers: httpx2.Headers) -> float | None:
+    """La mayor espera que algún SDK podría tomar de las cabeceras, en segundos; `inf` si es infinita."""
+    hints = _retry_after_candidates(headers)
+    return max(hints) if hints else None
+
+
+def _retry_after_candidates(headers: httpx2.Headers) -> list[float]:
+    """Todas las esperas, en segundos, que un SDK podría leer de las cabeceras.
+
+    Los SDK no coinciden en qué cabecera manda cuando hay más de una: Anthropic
+    usa `retry-after-ms` si se puede convertir a número; OpenAI la descarta si
+    tiene un formato atípico (`1_000`, dígitos Unicode, `-1e-400`) o un valor
+    infinito, y pasa a `retry-after`. Como ninguna precedencia única coincide con
+    los dos, se devuelven todas las interpretaciones y el guard corta si
+    cualquiera supera el tope: toda espera que aplique un SDK sale de una de
+    ellas. Se omiten NaN y valores que no son números ni fechas; sin ninguna
+    indicación válida, el SDK conserva su backoff.
+    """
+    hints: list[float] = []
+    for name, divisor in (("retry-after-ms", 1000), ("retry-after", 1)):
+        value = headers.get(name)
+        if value is None:
+            continue
         try:
-            return float(ms) / 1000
+            seconds = float(value) / divisor  # float() desborda a inf con valores como 1e309
         except ValueError:
-            pass
-    value = headers.get("retry-after")
-    if value is None:
-        return None
+            # Como en los SDK, `retry-after` se interpreta como fecha solo si no es un número.
+            if name == "retry-after":
+                hints.extend(_seconds_until_http_date(value))
+            continue
+        if not math.isnan(seconds):
+            hints.append(seconds)
+    return hints
+
+
+def _seconds_until_http_date(value: str) -> list[float]:
+    """Segundos hasta una fecha HTTP (IMF-fixdate, RFC 850 o asctime; sin zona = UTC).
+
+    El año de dos dígitos de RFC 850 admite dos lecturas: la de la biblioteca
+    estándar (69-99 → 19xx, que usa Anthropic) y la ventana móvil de 50 años de
+    RFC 9110, sección 5.6.7 (que usa OpenAI). Se devuelven las dos.
+    """
     try:
-        return float(value)
-    except ValueError:
+        parsed = parsedate_tz(value)
+    except (TypeError, ValueError, OverflowError):
+        return []
+    if parsed is None:
+        return []
+    years = {parsed[0]}
+    if value.strip(" \t").find(",") > 3:  # día de la semana completo: formato RFC 850
+        now = time.gmtime(time.time())
+        limit = now.tm_year + 50
+        year = limit // 100 * 100 + parsed[0] % 100
+        if (year, *parsed[1:6]) > (limit, *now[1:6]):
+            year -= 100
+        years.add(year)
+    seconds = []
+    for year in years:
         try:
-            return (parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds()
-        except (TypeError, ValueError):
-            return None
+            seconds.append(float(mktime_tz((year, *parsed[1:])) - time.time()))
+        except (TypeError, ValueError, OverflowError, OSError):
+            continue
+    return seconds
+
+
+# Formas típicas de credenciales: prefijos de clave (OpenAI/Anthropic sk-, GitHub,
+# Slack, GitLab, etc.) y palabras como `token` o `secret`. Se buscan como segmentos
+# completos (al inicio o después de `-`/`_`), no como subcadenas: así se detecta una
+# clave pegada a otro texto (`req_sk-...`) sin descartar IDs opacos válidos en los
+# que esas letras aparecen por azar (`req_5ToKen7QA`).
+_SEGMENT_START = r"(?:^|(?<=[-_]))"
+_SEGMENT_END = r"(?=$|[-_])"
+_CREDENTIAL_LIKE = re.compile(
+    rf"{_SEGMENT_START}(?:sk|rk|pk|sess|ghp|gho|ghu|ghs|ghr|github_pat|glpat|xox[abposr])[-_]"
+    rf"|{_SEGMENT_START}(?:api[-_]?key|secret|token|pass(?:word|wd)?|bearer){_SEGMENT_END}",
+    re.IGNORECASE,
+)
+# Claves de AWS y Google: distinguen mayúsculas y tienen longitud fija.
+_CLOUD_KEY = re.compile(rf"{_SEGMENT_START}(?:(?:AKIA|ASIA)[A-Z0-9]{{16}}{_SEGMENT_END}|AIza[0-9A-Za-z_-]{{35}})")
+
+
+def _sanitize_request_id(value: object) -> str | None:
+    """Request ID apto para el error y el log: formato de ID y sin forma de credencial."""
+    if (
+        not isinstance(value, str)
+        or not _SAFE_ID.match(value)
+        or _CREDENTIAL_LIKE.search(value)
+        or _CLOUD_KEY.search(value)
+    ):
+        return None
+    return value
 
 
 def _safe_request_id(exc: Exception) -> str | None:
-    request_id = getattr(exc, "request_id", None)
-    return request_id if isinstance(request_id, str) and _SAFE_ID.match(request_id) else None
+    return _sanitize_request_id(getattr(exc, "request_id", None))

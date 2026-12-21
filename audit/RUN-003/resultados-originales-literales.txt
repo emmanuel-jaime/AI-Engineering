@@ -1,0 +1,16 @@
+﻿.F............................                                           [100%]
+================================== FAILURES ===================================
+__________________ test_openai_stream_yields_chunks_in_order __________________
+audit\RUN-003\test_original_clients_run001.py:127: in test_openai_stream_yields_chunks_in_order
+    assert asyncio.run(collect(client)) == "Medida del desorden."
+E   AssertionError: assert 'Medida del d...á incompleta.' == 'Medida del desorden.'
+E     
+E     - Medida del desorden.
+E     + Medida del desorden.
+E     ?                     +
+E     + [ERROR openai/incomplete] El stream terminó sin la señal de finalización: la respuesta está incompleta.
+------------------------------ Captured log call ------------------------------
+WARNING  clients.base:base.py:214 llm_error provider=openai type=incomplete status=None retries=0 request_id=None
+=========================== short test summary info ===========================
+FAILED audit/RUN-003/test_original_clients_run001.py::test_openai_stream_yields_chunks_in_order
+1 failed, 29 passed in 10.35s

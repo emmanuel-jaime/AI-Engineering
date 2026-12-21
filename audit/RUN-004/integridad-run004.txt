@@ -1,0 +1,24 @@
+﻿HEAD: cc9386f2ef7421e403915040a1140372141d6315
+origin/master local: cc9386f2ef7421e403915040a1140372141d6315
+> git diff --numstat cc9386f
+2	2	README.md
+9	2	clients/anthropic_client.py
+70	23	clients/base.py
+2	1	clients/openai_client.py
+> git diff --exit-code cc9386f -- tests audit/RUN-001 audit/RUN-002
+Exit code: 0
+> git diff --check cc9386f
+Exit code: 0
+> .venv/Scripts/python.exe --version
+Python 3.12.14
+> importlib.metadata.version
+openai=3.74.1 anthropic=2.23.0 httpx2=2.18.1 pydantic=2.14.4 python-dotenv=1.2.4 pytest=9.2.0
+Escaneo heuristico. Solo se incluyen conteos de coincidencias, sin valores.
+Archivos revisados: 25
+Coincidencias: 0
+SHA-256 de los archivos evaluados:
+CFD946271D749647BFE5F570F3E7D62AF978AFEDC32EAD681C5CDCAF731F837C README.md
+55F33C8219B71919BA80FAA3C7D750A6A25AAD8FFAD1A197B738EC8B95B172A7 clients/base.py
+3EA3980ABEC255485428E0608274D94A3208BA39BF9DC4FF53379C521AA7BA10 clients/openai_client.py
+E2B93673BABEEB5A6B27E66BD3655962DE22037337E8974BDC2298FAB466C12E clients/anthropic_client.py
+248C4E2A3CCFE703E8373465736DE248E0B3C7DF38461777000C8CBEC6317B26 tests/test_regressions_run003.py
