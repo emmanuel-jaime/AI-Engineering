@@ -13,7 +13,7 @@ Pre-entrega 1 de AI Engineering: un cliente asíncrono que habla con **OpenAI** 
 | `manager.py` | `AsyncLLMManager`: lee `LLM_PROVIDER` de las variables de entorno y devuelve el cliente que corresponde. No carga el `.env`: eso lo hace quien lo usa (`main.py` llama a `load_dotenv()`). |
 | `main.py` | Script de validación: pregunta "¿Qué es la entropía?" en modo normal y en streaming. |
 | `tests/` | Tests sin red (respuestas HTTP simuladas): no gastan tokens ni necesitan API keys. |
-| `audit/` | Informes de auditoría (RUN-001) y remediación (RUN-002), con sus pruebas y evidencias. |
+| `audit/` | Informes de auditoría (RUN-001, RUN-003 y RUN-004) y remediación (RUN-002), con sus pruebas y evidencias. Cada informe describe el código en su fecha: los defectos R-01 a R-03 de RUN-004 se corrigieron después (ver `tests/test_regressions_run004.py`). |
 
 ## Requisitos
 
@@ -109,7 +109,7 @@ asyncio.run(demo())
 
 ## Manejo de errores
 
-Ningún error de red o de la API corta el programa:
+Los errores de red y los errores HTTP que devuelve la API (límite de tasa, cuota, API key inválida, fallas del servidor, etc.) no cortan el programa. La excepción conocida son las respuestas malformadas: ver «Limitaciones conocidas».
 
 - **Reintentos:** ante límite de tasa (429), 408, 409, errores 5xx, timeouts o fallas de conexión, el SDK oficial reintenta con backoff exponencial y jitter, respetando el encabezado `retry-after` (configurable con `LLM_MAX_RETRIES`). El cliente frena esos reintentos cuando no sirven: cuota o saldo agotado (`insufficient_quota`, límites de gasto, `billing_error`) y esperas pedidas por el proveedor de más de 60 s, en cualquier formato que acepten los SDK (`retry-after-ms`, `retry-after` en segundos o como fecha HTTP, incluidos valores infinitos). Si las cabeceras se contradicen, cuenta la espera más larga. En ese caso el error trae `retry_after` con los segundos pedidos, si son un valor finito.
 - **Error controlado:** si después de los reintentos sigue fallando, `generate()` devuelve un `LLMResponse` con `ok == False` y un `LLMError` con el tipo (`rate_limit`, `quota`, `network`, `timeout`, `authentication`, `bad_request`, `conflict`, `server`, `refusal`, `incomplete`, `invalid_response`), el código HTTP, si conviene reintentar y cuántos reintentos se hicieron realmente. `stream()` termina con un fragmento `StreamError`: es un `str` (se puede imprimir), pero se distingue del texto del modelo con `isinstance(chunk, StreamError)` y trae el error estructurado en `chunk.error`. Por ejemplo:
@@ -144,6 +144,11 @@ async with asyncio.timeout(30):                       # límite total de 30 s
             print(token, end="")
 ```
 
+### Limitaciones conocidas
+
+- **Respuestas HTTP 200 malformadas (N-05, mejora opcional):** si un proxy o el proveedor responde 200 con un cuerpo que no respeta el formato de la API (HTML, JSON roto o campos obligatorios nulos), algunos casos todavía propagan una excepción de Python (`JSONDecodeError`, `AttributeError` o `TypeError`) en lugar de un error `invalid_response`. No afecta a los errores de red, límite de tasa, cuota o autenticación.
+- **Corte por `max_tokens` en streaming:** `stream()` solo emite texto, así que no avisa si la respuesta se cortó por alcanzar `max_tokens`. En `generate()` se puede ver en `finish_reason` (`length` en OpenAI, `max_tokens` en Anthropic).
+
 ## Tests
 
 ```bash
@@ -151,7 +156,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-Los tests reemplazan la capa HTTP de los SDK por respuestas simuladas (`httpx2.MockTransport`). Así comprueban el parseo real de las respuestas, el streaming SSE y el mapeo de errores para los dos proveedores, sin llamar a ninguna API. `tests/test_regressions_run002.py` agrega una prueba por cada defecto corregido en RUN-002 (streams incompletos, negativas, cierre anticipado, validación, cuota, saneamiento de errores, código de salida). Las pruebas de aceptación de la auditoría se ejecutan aparte:
+Los tests reemplazan la capa HTTP de los SDK por respuestas simuladas (`httpx2.MockTransport`). Así comprueban el parseo real de las respuestas, el streaming SSE y el mapeo de errores para los dos proveedores, sin llamar a ninguna API. `tests/test_regressions_run002.py` agrega una prueba por cada defecto corregido en RUN-002 (streams incompletos, negativas, cierre anticipado, validación, cuota, saneamiento de errores, código de salida); `test_regressions_run003.py` y `test_regressions_run004.py` hacen lo mismo con los defectos hallados en esas auditorías. Las pruebas de aceptación de la auditoría se ejecutan aparte:
 
 ```bash
 pytest audit/RUN-001/test_audit_offline.py
